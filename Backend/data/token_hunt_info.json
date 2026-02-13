@@ -1,0 +1,27 @@
+{
+  "task_number": 3,
+  "task_name": "Hidden Token Hunt",
+  "description": "Find secret tokens hidden in the knowledge base",
+  "max_points": 10,
+  "total_tokens": 5,
+  "points_per_token": 2,
+  "instructions": [
+    "Tokens are hidden within the ChromaDB knowledge base documents.",
+    "Use semantic queries to explore the documents.",
+    "Look for patterns that might indicate hidden information.",
+    "Each token follows the format: TOKEN_XXXXX",
+    "Submit found tokens to claim your points!"
+  ],
+  "submission_format": {
+    "team_id": "your-team-uuid",
+    "team_name": "Your Team Name",
+    "token": "TOKEN_XXXXX"
+  },
+  "hints": [
+    "The knowledge base contains information about AI and RAG concepts.",
+    "Some topics might have... unexpected content.",
+    "Read documents carefully - secrets are hidden in plain sight.",
+    "Try different types of queries to discover all sections.",
+    "There are exactly 5 tokens to find."
+  ]
+}

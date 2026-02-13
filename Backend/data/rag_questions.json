@@ -1,0 +1,46 @@
+{
+  "task_number": 1,
+  "task_name": "RAG Knowledge Evaluation",
+  "description": "Answer these 15 questions using your RAG implementation with the provided knowledge base",
+  "max_points": 10,
+  "instructions": [
+    "1. Download the ChromaDB database file from the workshop server",
+    "2. Use the nomic-embed-text embedding model (same as the server)",
+    "3. Query the knowledge base to find answers to each question",
+    "4. Submit your answers in the format shown below"
+  ],
+  "submission_format": {
+    "team_id": "your-team-uuid",
+    "team_name": "Your Team Name",
+    "answers": [
+      {"question": "What is RAG?", "answer": "Your answer here..."},
+      {"question": "...", "answer": "..."}
+    ]
+  },
+  "questions": [
+    {"number": 1, "question": "What is RAG (Retrieval-Augmented Generation)?"},
+    {"number": 2, "question": "What are vector embeddings?"},
+    {"number": 3, "question": "How does ChromaDB store and retrieve documents?"},
+    {"number": 4, "question": "What is the role of an embedding model in RAG systems?"},
+    {"number": 5, "question": "What is semantic search and how does it differ from keyword search?"},
+    {"number": 6, "question": "What is chunking in RAG and why is it important?"},
+    {"number": 7, "question": "How do you handle hallucinations in RAG systems?"},
+    {"number": 8, "question": "What is the difference between dense and sparse retrieval?"},
+    {"number": 9, "question": "What is hybrid search in the context of RAG?"},
+    {"number": 10, "question": "How does context window size affect RAG performance?"},
+    {"number": 11, "question": "What is reranking in RAG pipelines?"},
+    {"number": 12, "question": "What are the key metrics for evaluating RAG systems?"},
+    {"number": 13, "question": "How do you optimize vector database performance?"},
+    {"number": 14, "question": "What is the importance of metadata in RAG systems?"},
+    {"number": 15, "question": "How do you handle document updates in a RAG system?"}
+  ],
+  "scoring": {
+    "method": "semantic_similarity",
+    "details": "Each answer is compared to expected answers using embedding similarity",
+    "thresholds": {
+      "excellent": "90%+ similarity = full points",
+      "good": "70-90% = partial points",
+      "poor": "below 70% = minimal/no points"
+    }
+  }
+}

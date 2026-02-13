@@ -1,0 +1,7 @@
+venv/
+TestTeam_Solutions/venv/
+Frontend/node_modules/
+Backend/venv/
+mcp_server/venv1/
+Backend/.env
+Frontend/.env

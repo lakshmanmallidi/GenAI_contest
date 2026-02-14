@@ -34,7 +34,7 @@ app = FastAPI(
     
     ## Tasks
     
-    - **Task 1: RAG Evaluation** - Answer 15 questions using your RAG system
+    - **Task 1: RAG Evaluation** - Answer 20 questions using your RAG system
     - **Task 2: MCP Tools** - Connect to MCP server and use the tools
     - **Task 3: Token Hunt** - Find hidden tokens in the knowledge base
     

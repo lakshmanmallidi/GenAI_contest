@@ -1,130 +1,130 @@
 {
   "success": true,
   "team_id": "67534e74-9d9d-4768-bc3f-f1ed06dad88a",
-  "total_points": 5.47,
+  "total_points": 1.0,
   "max_points": 10,
   "breakdown": [
     {
       "question_number": 1,
       "question": "What is RAG (Retrieval-Augmented Generation)?",
-      "submitted_answer": "RAG (Retrieval-Augmented Generation)",
-      "similarity_score": 0.5814,
+      "submitted_answer": "Error: Client error '404 Not Found' for url 'http://ragmaster.swechaap.org:11434/api/generate'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/404",
+      "similarity_score": 0.5169,
       "points_earned": 0.2,
       "feedback": "Basic understanding, but needs improvement."
     },
     {
       "question_number": 2,
       "question": "What are vector embeddings?",
-      "submitted_answer": "Vector embeddings are mathematical mappings that transform input vectors into numerical vectors that represent their corresponding word representations or latent representation. They allow for the mod...",
-      "similarity_score": 0.8855,
-      "points_earned": 0.57,
-      "feedback": "Good answer with strong understanding."
+      "submitted_answer": "Error: Client error '404 Not Found' for url 'http://ragmaster.swechaap.org:11434/api/generate'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/404",
+      "similarity_score": 0.4705,
+      "points_earned": 0.0,
+      "feedback": "Answer does not match expected understanding."
     },
     {
       "question_number": 3,
       "question": "How does ChromaDB store and retrieve documents?",
-      "submitted_answer": "In the company's policy documents, it states that ChromaDB stores physical records and pays for their disposal procedures through secure disposal options. This implies that ChromaDB records are locked...",
-      "similarity_score": 0.6014,
-      "points_earned": 0.33,
-      "feedback": "Partial understanding demonstrated."
+      "submitted_answer": "Error: Client error '404 Not Found' for url 'http://ragmaster.swechaap.org:11434/api/generate'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/404",
+      "similarity_score": 0.5056,
+      "points_earned": 0.2,
+      "feedback": "Basic understanding, but needs improvement."
     },
     {
       "question_number": 4,
       "question": "What is the role of an embedding model in RAG systems?",
-      "submitted_answer": "The Role of an Embedding Model in RAG systems refers to the software that helps integrate, scale, and manage large datasets across multiple computing environments, such as databases, web applications,...",
-      "similarity_score": 0.6086,
-      "points_earned": 0.33,
-      "feedback": "Partial understanding demonstrated."
+      "submitted_answer": "Error: Client error '404 Not Found' for url 'http://ragmaster.swechaap.org:11434/api/generate'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/404",
+      "similarity_score": 0.4586,
+      "points_earned": 0.0,
+      "feedback": "Answer does not match expected understanding."
     },
     {
       "question_number": 5,
       "question": "What is semantic search and how does it differ from keyword search?",
-      "submitted_answer": "Semantic search, also known as structured query language (Squery), allows for searching with more detailed parameters than keyword search. It enables users to specify criteria such as \"subcategories,\"...",
-      "similarity_score": 0.8442,
-      "points_earned": 0.57,
-      "feedback": "Good answer with strong understanding."
+      "submitted_answer": "Error: Client error '404 Not Found' for url 'http://ragmaster.swechaap.org:11434/api/generate'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/404",
+      "similarity_score": 0.4916,
+      "points_earned": 0.0,
+      "feedback": "Answer does not match expected understanding."
     },
     {
       "question_number": 6,
       "question": "What is chunking in RAG and why is it important?",
-      "submitted_answer": "Rag Rag Trade Group Inc., also known as Chunking, offers a unique approach to employee benefits by distributing the cost of benefits evenly over time rather than immediately covering all costs. The co...",
-      "similarity_score": 0.6384,
-      "points_earned": 0.33,
-      "feedback": "Partial understanding demonstrated."
+      "submitted_answer": "Error: Client error '404 Not Found' for url 'http://ragmaster.swechaap.org:11434/api/generate'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/404",
+      "similarity_score": 0.5203,
+      "points_earned": 0.2,
+      "feedback": "Basic understanding, but needs improvement."
     },
     {
       "question_number": 7,
       "question": "How do you handle hallucinations in RAG systems?",
-      "submitted_answer": "Employees must drink responsibly and in moderation at approved company events, never pressure others to drink, arrange safe transportation if needed, maintain professional behavior, seek help through ...",
-      "similarity_score": 0.508,
-      "points_earned": 0.2,
-      "feedback": "Basic understanding, but needs improvement."
+      "submitted_answer": "Error: Client error '404 Not Found' for url 'http://ragmaster.swechaap.org:11434/api/generate'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/404",
+      "similarity_score": 0.4801,
+      "points_earned": 0.0,
+      "feedback": "Answer does not match expected understanding."
     },
     {
       "question_number": 8,
       "question": "What is the difference between dense and sparse retrieval?",
-      "submitted_answer": "In terms of data management policies, it is noted that there are three different types of security measures:\n\n1. Confidential and Restricted Data Management:\n  - This type of policy specifies that sen...",
-      "similarity_score": 0.557,
-      "points_earned": 0.2,
-      "feedback": "Basic understanding, but needs improvement."
+      "submitted_answer": "Error: Client error '404 Not Found' for url 'http://ragmaster.swechaap.org:11434/api/generate'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/404",
+      "similarity_score": 0.4796,
+      "points_earned": 0.0,
+      "feedback": "Answer does not match expected understanding."
     },
     {
       "question_number": 9,
       "question": "What is hybrid search in the context of RAG?",
-      "submitted_answer": "Hybrid search refers to the process of searching for synonyms or related terms using a term that has both positive and negative connotations. This can be done by utilizing various words with different...",
-      "similarity_score": 0.7688,
-      "points_earned": 0.47,
-      "feedback": "Decent answer, but missing some key points."
+      "submitted_answer": "Error: Client error '404 Not Found' for url 'http://ragmaster.swechaap.org:11434/api/generate'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/404",
+      "similarity_score": 0.4883,
+      "points_earned": 0.0,
+      "feedback": "Answer does not match expected understanding."
     },
     {
       "question_number": 10,
       "question": "How does context window size affect RAG performance?",
-      "submitted_answer": "Context from company policies:\n- Le during core hours (10 AM - 3 PM local)\n- Respond to messages within 2 hours during work hours\n\nContext size = 1\n\nTherefore, the RAG performance can be affected by a...",
-      "similarity_score": 0.6713,
-      "points_earned": 0.33,
-      "feedback": "Partial understanding demonstrated."
+      "submitted_answer": "Error: Client error '404 Not Found' for url 'http://ragmaster.swechaap.org:11434/api/generate'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/404",
+      "similarity_score": 0.4929,
+      "points_earned": 0.0,
+      "feedback": "Answer does not match expected understanding."
     },
     {
       "question_number": 11,
       "question": "What is reranking in RAG pipelines?",
-      "submitted_answer": "Reranking refers to the process of assigning priority levels (labels) to tasks based on their complexity or importance for different stages of the pipeline, such as the execution stage or the monitori...",
-      "similarity_score": 0.7118,
-      "points_earned": 0.47,
-      "feedback": "Decent answer, but missing some key points."
+      "submitted_answer": "Error: Client error '404 Not Found' for url 'http://ragmaster.swechaap.org:11434/api/generate'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/404",
+      "similarity_score": 0.5005,
+      "points_earned": 0.2,
+      "feedback": "Basic understanding, but needs improvement."
     },
     {
       "question_number": 12,
       "question": "What are the key metrics for evaluating RAG systems?",
-      "submitted_answer": "Quality and Timeliness of deliverables (9.1)\nResponsiveness and Communication (9.2)\nCollaboration and teamwork (9.3)\nMeeting attendance and participation (9.4)\nAchievement of goals and KPIs (9.5)\n\nKey...",
-      "similarity_score": 0.6479,
-      "points_earned": 0.33,
-      "feedback": "Partial understanding demonstrated."
+      "submitted_answer": "Error: Client error '404 Not Found' for url 'http://ragmaster.swechaap.org:11434/api/generate'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/404",
+      "similarity_score": 0.4794,
+      "points_earned": 0.0,
+      "feedback": "Answer does not match expected understanding."
     },
     {
       "question_number": 13,
       "question": "How do you optimize vector database performance?",
-      "submitted_answer": "To optimize vector database performance, you can use various techniques such as:\n\n1. Use optimized data types: Vector databases store elements of different sizes with similar precision requirements. U...",
-      "similarity_score": 0.6769,
-      "points_earned": 0.33,
-      "feedback": "Partial understanding demonstrated."
+      "submitted_answer": "Error: Client error '404 Not Found' for url 'http://ragmaster.swechaap.org:11434/api/generate'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/404",
+      "similarity_score": 0.482,
+      "points_earned": 0.0,
+      "feedback": "Answer does not match expected understanding."
     },
     {
       "question_number": 14,
       "question": "What is the importance of metadata in RAG systems?",
-      "submitted_answer": "In RAG (Read-Only Access) systems, metadata plays a crucial role in protecting user privacy. Metadata typically contains sensitive information such as username, password, IP address, time stamps of da...",
-      "similarity_score": 0.6627,
-      "points_earned": 0.33,
-      "feedback": "Partial understanding demonstrated."
+      "submitted_answer": "Error: Client error '404 Not Found' for url 'http://ragmaster.swechaap.org:11434/api/generate'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/404",
+      "similarity_score": 0.5107,
+      "points_earned": 0.2,
+      "feedback": "Basic understanding, but needs improvement."
     },
     {
       "question_number": 15,
       "question": "How do you handle document updates in a RAG system?",
-      "submitted_answer": "Document updates should be performed within 7 days from the date of receipt. Failure to do so may result in immediate action such as verbal or written warnings, suspension of access, termination of em...",
-      "similarity_score": 0.71,
-      "points_earned": 0.47,
-      "feedback": "Decent answer, but missing some key points."
+      "submitted_answer": "Error: Client error '404 Not Found' for url 'http://ragmaster.swechaap.org:11434/api/generate'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/404",
+      "similarity_score": 0.499,
+      "points_earned": 0.0,
+      "feedback": "Answer does not match expected understanding."
     }
   ],
-  "message": "Submission evaluated! You earned 5.47 out of 10 points.",
+  "message": "Submission evaluated! You earned 1.00 out of 10 points.",
   "already_completed": false
 }

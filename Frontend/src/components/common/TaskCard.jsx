@@ -76,8 +76,8 @@ const TaskCard = ({
 
       <Box sx={{ p: { xs: 2, sm: 3 } }}>
         {/* Header */}
-        <Box sx={{ display: 'flex', justifyContent: 'center', alignItems: 'center', mb: 2, gap: { xs: 1, sm: 2 }, flexWrap: 'wrap' }}>
-          <Box sx={{ display: 'flex', alignItems: 'center', gap: 2 }}>
+        <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', mb: 3 }}>
+          <Box sx={{ display: 'flex', alignItems: 'center', gap: 2, flex: 1, minWidth: 0 }}>
             <motion.div
               animate={isCompleted ? { rotate: [0, 360] } : {}}
               transition={{ duration: 0.5 }}
@@ -92,13 +92,14 @@ const TaskCard = ({
                   alignItems: 'center',
                   justifyContent: 'center',
                   boxShadow: '0 8px 24px rgba(99, 102, 241, 0.3)',
+                  flexShrink: 0,
                 }}
               >
                 {Icon && <Icon sx={{ color: 'white', fontSize: 28 }} />}
               </Box>
             </motion.div>
-            <Box sx={{ textAlign: 'center' }}>
-              <Typography variant="overline" color="text.secondary" sx={{ letterSpacing: 2 }}>
+            <Box sx={{ minWidth: 0, flex: 1 }}>
+              <Typography variant="overline" color="text.secondary" sx={{ letterSpacing: 2, display: 'block' }}>
                 Task {taskNumber}
               </Typography>
               <Typography variant="h5" sx={{ fontWeight: 700, fontSize: { xs: '1.1rem', sm: '1.5rem' } }}>
@@ -120,7 +121,7 @@ const TaskCard = ({
               color: isCompleted ? 'secondary.main' : 'text.primary',
               fontWeight: 600,
               minWidth: 80,
-              textAlign: 'center',
+              flexShrink: 0,
             }}
           />
         </Box>
@@ -129,7 +130,15 @@ const TaskCard = ({
         <Typography
           variant="body2"
           color="text.secondary"
-          sx={{ mb: 3, lineHeight: 1.7 }}
+          sx={{ 
+            mb: 3, 
+            lineHeight: 1.7,
+            minHeight: { xs: 'auto', sm: '4.5rem' },
+            display: '-webkit-box',
+            WebkitLineClamp: 3,
+            WebkitBoxOrient: 'vertical',
+            overflow: 'hidden',
+          }}
         >
           {description}
         </Typography>

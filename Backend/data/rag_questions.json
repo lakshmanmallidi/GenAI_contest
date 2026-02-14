@@ -1,7 +1,7 @@
 {
   "task_number": 1,
   "task_name": "RAG Knowledge Evaluation",
-  "description": "Answer these 15 questions using your RAG implementation with the provided knowledge base",
+  "description": "Answer these 20 questions using your RAG implementation with the provided knowledge base",
   "max_points": 10,
   "instructions": [
     "1. Download the ChromaDB database file from the workshop server",
@@ -13,26 +13,31 @@
     "team_id": "your-team-uuid",
     "team_name": "Your Team Name",
     "answers": [
-      {"question": "What is RAG?", "answer": "Your answer here..."},
+      {"question": "What was the exact monthly salary...", "answer": "Your answer here..."},
       {"question": "...", "answer": "..."}
     ]
   },
   "questions": [
-    {"number": 1, "question": "What is RAG (Retrieval-Augmented Generation)?"},
-    {"number": 2, "question": "What are vector embeddings?"},
-    {"number": 3, "question": "How does ChromaDB store and retrieve documents?"},
-    {"number": 4, "question": "What is the role of an embedding model in RAG systems?"},
-    {"number": 5, "question": "What is semantic search and how does it differ from keyword search?"},
-    {"number": 6, "question": "What is chunking in RAG and why is it important?"},
-    {"number": 7, "question": "How do you handle hallucinations in RAG systems?"},
-    {"number": 8, "question": "What is the difference between dense and sparse retrieval?"},
-    {"number": 9, "question": "What is hybrid search in the context of RAG?"},
-    {"number": 10, "question": "How does context window size affect RAG performance?"},
-    {"number": 11, "question": "What is reranking in RAG pipelines?"},
-    {"number": 12, "question": "What are the key metrics for evaluating RAG systems?"},
-    {"number": 13, "question": "How do you optimize vector database performance?"},
-    {"number": 14, "question": "What is the importance of metadata in RAG systems?"},
-    {"number": 15, "question": "How do you handle document updates in a RAG system?"}
+    {"number": 1, "question": "What was the exact monthly salary offered to Eleanor Whitmore for the lighthouse keeper position at Cape Meridian, and on what specific date in 1892 did the storm occur that led to the wreck of the \"Maritime Grace\"?"},
+    {"number": 2, "question": "What was the initial budget authorized by Archduke Leopold for the imperial astronomical clock project in Vienna, and what bonus amount was offered for early completion?"},
+    {"number": 3, "question": "What is the name of the elderly shepherd patriarch who taught Marcus Venturi about the \"celestial silk road\" in the Kunlun Mountains, and how many camels were in his caravan when it departed Samarkand on April 2nd, 1271?"},
+    {"number": 4, "question": "What was the name of the small church in Florence where a Medici daughter revealed her true self to the painter Alessandro Monteverdi, and what deadline was given for the portrait's completion?"},
+    {"number": 5, "question": "What notation did historians discover in 1998 on the margins of Mateo Cardoso's 1505 chart of the African coast, and what did it confirm about the map's true creator?"},
+    {"number": 6, "question": "What was the name of the aristocratic woman the baker Pierre Fournier hid in his cellar during the French Revolution, and what was the name of the merchant in Sedan who arranged her escape across the border?"},
+    {"number": 7, "question": "What was the name of the stolen mare that led to Silas Wentworth's conviction in Virginia, and what was the name of the mulatto prisoner convicted of \"inciting discontent\" who became his friend?"},
+    {"number": 8, "question": "What was the name of the twelve-year-old girl whose crushed leg William Fraser saved through unprecedented surgery on February 3rd, 1761, and what was the name of the physician who taught him about triage during the 1757 Edinburgh typhus outbreak?"},
+    {"number": 9, "question": "What was the name of the coaching inn in Bath where Amelia Whitmore met Captain Edward Blackwood, and what was the dedication she wrote in her posthumously published memoir \"Recollections of a Naval Wife\"?"},
+    {"number": 10, "question": "What was the name of the Transylvanian village in the Carpathian Mountains where Old Gheorghe told the legend of the Shepherd's Star, and according to his story, what was the name of the goddess who transformed the shepherd Dragoş into a star?"},
+    {"number": 11, "question": "What specific diplomatic solution did Sebastian Valcourt propose to break the impasse regarding French support for Ottoman claims to Hungary during the December 1529 negotiations with Ibrahim Pasha?"},
+    {"number": 12, "question": "What was the length of the train on Countess Helena von Schwarzenberg's wedding dress, and what hidden elements did the seamstress Rosa Kaufmann incorporate into the embroidery design?"},
+    {"number": 13, "question": "What was the name of the twelve-year-old student from a sharecropping family who won a 1922 essay contest while attending Charlotte Hayes's school, and what was the title of her prize-winning essay?"},
+    {"number": 14, "question": "What was the name of Wanjiku Njoroge's grandmother who passed on the calling to heal on June 15th, 1937, and on what specific date did Wanjiku receive Kenya's Order of the Grand Warrior?"},
+    {"number": 15, "question": "How many anchor bolts did Elias Thornton's team install into Wolf Rock's foundation during lighthouse construction, and what were the names of the two brothers who served as keepers during the great storm of January 28th, 1843?"},
+    {"number": 16, "question": "At the Swecha Community Digital Library in Gangavaram Village, what was the exact date range of the Swecha Summer Camp 2024, and how many students participated in Batch 1 versus Batch 2?"},
+    {"number": 17, "question": "In the Telugu Voice (Swecha Gontuka) initiative for building an open-source AI for Telugu language, how many voice corpus records were collected, how many hours of data did this represent, and how many KL University student contributors participated?"},
+    {"number": 18, "question": "What was the name of the school in Vetukuru where the Community Digital Library was set up, and what was the name of the village where a villager started a YouTube channel to show problems faced by villagers after FreedomBox was installed?"},
+    {"number": 19, "question": "During the Amaravathi Icon Tadepalli program, what was the theme of the first session that aimed to build connection with children and evoke critical thinking, and who were the Swecha resources for the \"From Wires to Wonders\" hardware session?"},
+    {"number": 20, "question": "In the South Andhra Committee 2025 report, how many teams participated in the SIH internal hackathon at Vijaya College of Technology for Women, and during the Vijayawada floods of 2024, how many patients were covered in the medical camps conducted at Ajith Singh Nagar?"}
   ],
   "scoring": {
     "method": "semantic_similarity",

@@ -5,3 +5,9 @@ Backend/venv/
 mcp_server/venv1/
 Backend/.env
 Frontend/.env
+Backend/swecha_pdf/
+Backend/stories_text/
+Backend/issues_html/
+**/__MACOSX/**
+**__pycache__/**
+*.pyc

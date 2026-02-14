@@ -1,0 +1,232 @@
+{
+  "test_info": {
+    "timestamp": "2026-02-14T07:02:31.416377",
+    "database_path": "E:\\GenAI_Workshop_Contest\\Backend\\data\\company_policies_db",
+    "collection": "company_policies",
+    "document_count": 466,
+    "embedding_model": "nomic-embed-text",
+    "questions_tested": 5
+  },
+  "questions": [
+    {
+      "question_id": 1,
+      "question": "What was the exact monthly salary offered to Eleanor Whitmore for the lighthouse keeper position at Cape Meridian?",
+      "expected_answer": "forty-two dollars per month",
+      "retrieved_documents": [
+        {
+          "rank": 1,
+          "source": "story_02_the_clockmakers_daughter.txt",
+          "distance": 446.10906982421875,
+          "similarity_score": 0.0,
+          "content": "rst grandchild—a daughter named Elisabeth, born on January 8th, 1850. He died peacefully on March 3rd, 1850, surrounded by his family, knowing that the Müller workshop would continue in capable hands.\n\nMargarethe assumed sole leadership of the workshop after her father's death. Thomas served as her partner and collaborator, never once suggesting that he should take command. Their partnership was genuinely equal—perhaps the first such arrangement in the history of the clockmaking trade.\n\nOver the next three decades, the Müller workshop produced some of the finest timepieces ever created. They completed commissions for the crowned heads of Europe, including a marine chronometer for Queen Victoria in 1855, an astronomical regulator for Kaiser Wilhelm I in 1871, and a magnificent tower clock for the new Vienna State Opera in 1869."
+        },
+        {
+          "rank": 2,
+          "source": "story_02_the_clockmakers_daughter.txt",
+          "distance": 446.1257629394531,
+          "similarity_score": 0.0,
+          "content": "exceptional. I hereby authorize a budget of twenty thousand florins for the completion of this project, with a bonus of five thousand more if it is completed ahead of schedule.\"\n\nPart Four: The Labor\n\nFrom June 1847 through August 1848, the Müller workshop was a hive of activity. Heinrich hired three additional journeymen—Franz Weber, Johann Holzer, and Karl Richter—to assist with the basic metalwork and carpentry. But the precision components, the heart of the clock, remained the exclusive domain of Heinrich and Margarethe.\n\nThey worked sixteen-hour days, seven days a week. Elisabeth managed the household and ensured that her husband and daughter ate regular meals and slept at least five hours per night.\n\nOn July 14th, 1847, tragedy struck. Heinrich, exhausted from months of intensive labor, collapsed in the workshop. The physician, Dr. Bernhard Fischer, diagnosed a weak heart and prescribed complete rest."
+        },
+        {
+          "rank": 3,
+          "source": "story_02_the_clockmakers_daughter.txt",
+          "distance": 446.23077392578125,
+          "similarity_score": 0.0,
+          "content": "calculations required to model planetary movements, and she designed an ingenious system of interlocking gears that would display the positions of all known planets with accuracy to within one degree.\n\nOn May 15th, 1847, they presented their preliminary designs to the Imperial Court. The drawings filled thirty-seven pages and represented the most ambitious project the Müller workshop had ever undertaken.\n\nArchduke Leopold, the Emperor's uncle and a noted patron of the mechanical arts, was particularly impressed. \"This is remarkable work, Herr Müller. The planetary orrery alone would be a masterpiece. But I see here a notation—'gear train design by M. Müller.' Is this a relative?\"\n\nHeinrich hesitated for only a moment. \"My daughter, Your Imperial Highness. She is... exceptionally gifted.\"\n\nThe Archduke raised an eyebrow. \"A woman clockmaker? How extraordinary. I should like to meet this prodigy.\""
+        },
+        {
+          "rank": 4,
+          "source": "story_18_the_vineyard_keepers_daughter.txt",
+          "distance": 446.27679443359375,
+          "similarity_score": 0.0,
+          "content": "craft, where she had spent nearly every day of her seventy-six years.\n\nHer tomb, in the village churchyard, bears a simple inscription:\n\n\"Marie-Claire Dubois, 1772-1848. She kept the vines.\"\n\nEpilogue\n\nDomaine Moreau continues to operate today. It passed through several families over the nineteenth and twentieth centuries, surviving phylloxera, two world wars, and the many challenges that have threatened Burgundy's wine industry.\n\nIn 1987, the domain was acquired by a consortium that included several descendants of Marie-Claire Dubois. They restored her name to the property's history, which had been largely forgotten during the intervening decades.\n\nToday, the tasting room at Domaine Moreau contains a portrait of Marie-Claire—painted in 1835, when she was sixty-three—along with artifacts from her era: the notebook in which she recorded harvest observations, the pruning shears she used daily, a bottle of 1834 vintage that has been preserved as a memorial."
+        },
+        {
+          "rank": 5,
+          "source": "story_02_the_clockmakers_daughter.txt",
+          "distance": 446.397216796875,
+          "similarity_score": 0.0,
+          "content": "eads of Europe, including a marine chronometer for Queen Victoria in 1855, an astronomical regulator for Kaiser Wilhelm I in 1871, and a magnificent tower clock for the new Vienna State Opera in 1869.\n\nMargarethe and Thomas had four children: Elisabeth (1850), Heinrich (1852), Johann (1855), and Marie (1858). All four learned the clockmaking trade, and all four contributed to the family business. Heinrich eventually took over the workshop in 1885, while Johann established a branch in Prague and Elisabeth married a clockmaker from Geneva, extending the Müller influence across Europe.\n\nOn September 15th, 1897, Margarethe Müller Richter died at the age of sixty-seven. She had been a master clockmaker for nearly fifty years, the first woman to hold such a title, and a pioneer who had proved that genius knew no gender."
+        }
+      ],
+      "top_similarity_score": 0.0,
+      "average_similarity_score": 0.0
+    },
+    {
+      "question_id": 5,
+      "question": "What notation did historians discover in 1998 on the margins of Mateo Cardoso's 1505 chart?",
+      "expected_answer": "IC fecit (Isabella Cardoso made this)",
+      "retrieved_documents": [
+        {
+          "rank": 1,
+          "source": "story_02_the_clockmakers_daughter.txt",
+          "distance": 430.1216125488281,
+          "similarity_score": 0.0,
+          "content": "a case of carved mahogany and gilt bronze. At its center was the orrery, displaying the positions of the sun, moon, Mercury, Venus, Earth, Mars, Jupiter, and Saturn—all moving in their eternal dance.\n\nThe Emperor himself unveiled the clock at precisely three o'clock in the afternoon. As the drape fell away, a collective gasp arose from the crowd. The clock was magnificent—a monument to human ingenuity and the clockmaker's art.\n\n\"This clock,\" the Emperor declared, \"represents the pinnacle of Austrian craftsmanship. It was created by Heinrich Müller and his daughter Margarethe, and it will stand for a thousand years as a testament to their skill.\"\n\nMargarethe was present at the unveiling, standing beside her father's wheelchair. Heinrich had insisted on attending, despite Dr. Fischer's reservations. When the Emperor mentioned her name, Margarethe felt her cheeks flush with pride."
+        },
+        {
+          "rank": 2,
+          "source": "story_18_the_vineyard_keepers_daughter.txt",
+          "distance": 430.84619140625,
+          "similarity_score": 0.0,
+          "content": "lso struggled to determine who should replace him. There are several candidates—men with experience, men with credentials, men who would be accepted by the industry without question.\"\n\n\"I understand.\"\n\n\"But none of them know these vines as you do. None of them have lived among these grapes since childhood, learned from your father's hands, proven their abilities through years of excellent work.\" Moreau paused. \"I am offering you the position, Marie-Claire. Vineyard keeper of Domaine Moreau. The salary will be what your father received. The responsibilities will be the same.\"\n\nMarie-Claire was silent for a long moment. \"The industry will not accept a woman in this role.\"\n\n\"Then we will change the industry. Or rather—you will change it, by demonstrating that excellence has no gender. Your wines will speak for themselves.\"\n\n\"And if they do not? If prejudice overwhelms merit?\""
+        },
+        {
+          "rank": 3,
+          "source": "story_03_the_merchant_of_silk_road.txt",
+          "distance": 430.9374084472656,
+          "similarity_score": 0.0,
+          "content": "ened with apparent interest as an interpreter translated Marcus's formal greeting.\n\n\"Venice,\" the Khan mused. \"I have heard of this republic of merchants. They say you have built a city on the water.\"\n\n\"It is true, Great Khan. Venice was founded on islands in a lagoon, and we have prospered through trade and seamanship.\"\n\n\"And you have traveled for eighteen months to reach my court. Why?\"\n\nMarcus chose his words carefully. \"Great Khan, the world grows smaller with each passing year. The goods of the East are prized in the West, and the goods of the West find ready markets in the East. But commerce is more than the exchange of objects—it is the exchange of ideas, of knowledge, of friendship. I come to propose a partnership that will benefit both our peoples.\"\n\nThe Khan leaned forward, his eyes sharp. \"Tell me more.\"\n\nChapter Six: The Negotiation"
+        },
+        {
+          "rank": 4,
+          "source": "story_02_the_clockmakers_daughter.txt",
+          "distance": 431.013427734375,
+          "similarity_score": 0.0,
+          "content": "uly 14th, 1847, tragedy struck. Heinrich, exhausted from months of intensive labor, collapsed in the workshop. The physician, Dr. Bernhard Fischer, diagnosed a weak heart and prescribed complete rest.\n\n\"He cannot work,\" Dr. Fischer told Elisabeth and Margarethe privately. \"If he continues at this pace, he will be dead within the year.\"\n\nElisabeth wept. Margarethe did not—she was already calculating.\n\n\"How much time does he have if he rests completely?\" she asked.\n\n\"Perhaps ten years, perhaps more. The heart is unpredictable.\"\n\nMargarethe made her decision that night. She would complete the imperial commission alone.\n\nFor the next thirteen months, Margarethe Müller worked with a dedication that bordered on obsession. She rose at four o'clock each morning and did not leave the workshop until midnight. Franz, Johann, and Karl followed her instructions to the letter, marveling at her skill and determination."
+        },
+        {
+          "rank": 5,
+          "source": "story_02_the_clockmakers_daughter.txt",
+          "distance": 431.04998779296875,
+          "similarity_score": 0.0,
+          "content": "exceptional. I hereby authorize a budget of twenty thousand florins for the completion of this project, with a bonus of five thousand more if it is completed ahead of schedule.\"\n\nPart Four: The Labor\n\nFrom June 1847 through August 1848, the Müller workshop was a hive of activity. Heinrich hired three additional journeymen—Franz Weber, Johann Holzer, and Karl Richter—to assist with the basic metalwork and carpentry. But the precision components, the heart of the clock, remained the exclusive domain of Heinrich and Margarethe.\n\nThey worked sixteen-hour days, seven days a week. Elisabeth managed the household and ensured that her husband and daughter ate regular meals and slept at least five hours per night.\n\nOn July 14th, 1847, tragedy struck. Heinrich, exhausted from months of intensive labor, collapsed in the workshop. The physician, Dr. Bernhard Fischer, diagnosed a weak heart and prescribed complete rest."
+        }
+      ],
+      "top_similarity_score": 0.0,
+      "average_similarity_score": 0.0
+    },
+    {
+      "question_id": 10,
+      "question": "What was the name of the Transylvanian village in the Carpathian Mountains?",
+      "expected_answer": "Vălişoara",
+      "retrieved_documents": [
+        {
+          "rank": 1,
+          "source": "story_15_the_healers_journey.txt",
+          "distance": 487.8321838378906,
+          "similarity_score": 0.0,
+          "content": "her time between teaching and practicing. She trained over five hundred community health workers, emphasizing the integration of traditional and modern approaches.\n\nHer teaching philosophy was simple:\n\n\"Healing begins with respect. Respect the patient—their fears, their beliefs, their dignity. Respect the community—their traditions, their knowledge, their wisdom. Respect yourself—your training, your limitations, your calling. Without respect, all the medicines in the world are useless.\"\n\nAmong her students:\n\nJoseph Kimani, an orphan from Thika who had lost his family to tuberculosis and who would go on to lead Kenya's national TB control program.\n\nSarah Wanjiru, a young woman from the coast who would become one of Kenya's first female surgeons.\n\nPeter Odhiambo, a Luo tribesman who overcame ethnic prejudice to establish a network of clinics serving pastoralist communities in the north."
+        },
+        {
+          "rank": 2,
+          "source": "story_15_the_healers_journey.txt",
+          "distance": 488.26690673828125,
+          "similarity_score": 0.0,
+          "content": "er in Nyeri continues to operate today. It serves over twenty thousand patients per year, providing primary care, maternal health services, and HIV/AIDS treatment to communities throughout the region.\n\nThe center maintains Wanjiku's philosophy: integrating traditional and modern medicine, treating patients as whole persons rather than collections of symptoms, and serving everyone regardless of ability to pay.\n\nA portrait of Wanjiku hangs in the main entrance, showing her as she was in her fifties—strong, determined, compassionate. Below it, a plaque bears her words:\n\n\"Healing begins with respect.\"\n\nHer students and their students now serve throughout Kenya and beyond, carrying her teachings to places she never visited. The tradition she helped preserve continues, adapted to modern circumstances but rooted in ancient wisdom."
+        },
+        {
+          "rank": 3,
+          "source": "story_15_the_healers_journey.txt",
+          "distance": 488.5673522949219,
+          "similarity_score": 0.0,
+          "content": "gift of healing. She charged me to learn both the old ways and the new, to combine the wisdom of our ancestors with the knowledge of the wider world. I have tried to honor that charge every day since.\n\nI have seen Kenya transformed—from a colony to a nation, from poverty to progress, from division to unity. I have seen diseases appear and disappear, treatments succeed and fail, patients live and die. I have been humbled by what I do not know and inspired by what healing can achieve.\n\nWhat I have learned is this: healing is not about medicine alone. It is about connection—between healer and patient, between community and individual, between past and future. We heal best when we remember that every patient is a person, with a history and a future and a spirit that deserves respect.\n\nMy grandmother knew this. The traditional healers of every culture have known this. And the modern medicine that has saved so many lives knows this too, when it remembers its purpose."
+        },
+        {
+          "rank": 4,
+          "source": "story_15_the_healers_journey.txt",
+          "distance": 488.8262634277344,
+          "similarity_score": 0.0,
+          "content": "tablishing clinics and training programs throughout the country. And they recognized what people like Wanjiku had known for decades: that traditional medicine and Western medicine could work together.\n\nOn July 8th, 1965, Wanjiku was invited to join the faculty of the newly established Kenya Medical Training College as an instructor in community health. Her role was to train a new generation of health workers—people who would serve rural communities with limited resources.\n\nShe accepted immediately.\n\nFor the next decade, Wanjiku divided her time between teaching and practicing. She trained over five hundred community health workers, emphasizing the integration of traditional and modern approaches.\n\nHer teaching philosophy was simple:"
+        },
+        {
+          "rank": 5,
+          "source": "story_15_the_healers_journey.txt",
+          "distance": 489.06109619140625,
+          "similarity_score": 0.0,
+          "content": "rlds. Many of her patients were involved in the uprising; others supported the colonial government. She treated them all equally, as her oath demanded, asking no questions about politics or loyalties.\n\nThis neutrality was difficult to maintain. On March 8th, 1954, British soldiers raided her clinic, accusing her of treating wounded rebels. They confiscated her medicines, destroyed her equipment, and arrested her for questioning.\n\nShe spent three weeks in detention, interrogated repeatedly about her patients and her sympathies. She refused to betray anyone, insisting that a healer serves all who need help. Eventually, lacking evidence, the authorities released her.\n\nShe rebuilt the clinic with help from the community. The Indian merchant waived her rent for six months. Villagers donated what supplies they could spare. A sympathetic European doctor—Dr. Margaret Stonehouse, a medical missionary who disagreed with colonial policies—provided medicines and equipment."
+        }
+      ],
+      "top_similarity_score": 0.0,
+      "average_similarity_score": 0.0
+    },
+    {
+      "question_id": 16,
+      "question": "What was the schedule of Swecha's Digital Literacy Summer Camp?",
+      "expected_answer": "9 AM to 12 PM computer fundamentals, 2 PM to 5 PM project workshops",
+      "retrieved_documents": [
+        {
+          "rank": 1,
+          "source": "story_15_the_healers_journey.txt",
+          "distance": 504.7183532714844,
+          "similarity_score": 0.0,
+          "content": "her time between teaching and practicing. She trained over five hundred community health workers, emphasizing the integration of traditional and modern approaches.\n\nHer teaching philosophy was simple:\n\n\"Healing begins with respect. Respect the patient—their fears, their beliefs, their dignity. Respect the community—their traditions, their knowledge, their wisdom. Respect yourself—your training, your limitations, your calling. Without respect, all the medicines in the world are useless.\"\n\nAmong her students:\n\nJoseph Kimani, an orphan from Thika who had lost his family to tuberculosis and who would go on to lead Kenya's national TB control program.\n\nSarah Wanjiru, a young woman from the coast who would become one of Kenya's first female surgeons.\n\nPeter Odhiambo, a Luo tribesman who overcame ethnic prejudice to establish a network of clinics serving pastoralist communities in the north."
+        },
+        {
+          "rank": 2,
+          "source": "story_15_the_healers_journey.txt",
+          "distance": 505.5334777832031,
+          "similarity_score": 0.0,
+          "content": "tablishing clinics and training programs throughout the country. And they recognized what people like Wanjiku had known for decades: that traditional medicine and Western medicine could work together.\n\nOn July 8th, 1965, Wanjiku was invited to join the faculty of the newly established Kenya Medical Training College as an instructor in community health. Her role was to train a new generation of health workers—people who would serve rural communities with limited resources.\n\nShe accepted immediately.\n\nFor the next decade, Wanjiku divided her time between teaching and practicing. She trained over five hundred community health workers, emphasizing the integration of traditional and modern approaches.\n\nHer teaching philosophy was simple:"
+        },
+        {
+          "rank": 3,
+          "source": "story_14_the_teachers_gift.txt",
+          "distance": 506.245361328125,
+          "similarity_score": 0.0,
+          "content": "nd schooling to coexist.\n\nBy the end of the 1921-1922 school year, Charlotte had taught ninety-one students—an increase of twenty-five percent from her first day.\n\nChapter Six: The Years\n\n1922 to 1945\n\nCharlotte stayed in Greenwood for twenty-three years. She never married—not because she lacked opportunities, but because she had given her heart to her work and found it impossible to divide her attention.\n\nOver those decades, she taught over fifteen hundred students. Many went on to notable achievements:\n\nSamuel Johnson fulfilled his dream, graduating from Meharry Medical College in 1932 and returning to the Delta as one of the region's first colored physicians. He served the community for forty years, delivering babies, treating injuries, fighting the diseases of poverty.\n\nMary Elizabeth Carter became a teacher, as she had vowed. She taught in Greenwood for twelve years before moving to Chicago, where she eventually became a school principal."
+        },
+        {
+          "rank": 4,
+          "source": "story_15_the_healers_journey.txt",
+          "distance": 506.37921142578125,
+          "similarity_score": 0.0,
+          "content": "perly, to recognize the symptoms of malaria and typhoid and tuberculosis. She discovered that Western medicine and traditional medicine were not enemies but partners, each filling gaps the other left.\n\nShe graduated on June 12th, 1946, and returned to her home region. But she did not return to her village—she established a clinic in a market town called Nyeri, where she could serve multiple communities.\n\nThe clinic was simple—a single room in a building she rented from a sympathetic Indian merchant. She had a table for examinations, a cabinet for medicines, and a kerosene lamp for late-night emergencies. But within weeks, word spread. The healer from the highlands. The woman who combined old ways and new."
+        },
+        {
+          "rank": 5,
+          "source": "story_19_the_scribes_promise.txt",
+          "distance": 506.4869845578058,
+          "similarity_score": 0.0,
+          "content": "ptable. I am not paying for my own satisfaction—I am paying for something that will endure beyond my lifetime and yours.\"\n\nCormac accepted the commission. It would become the central work of his life.\n\nThe Gospel of Ó Flannagáin, as it came to be called, occupied Cormac for twelve years. He worked on it daily, devoting his mornings to the careful labor of illumination while spending his afternoons on other monastery duties.\n\nEach page was a masterpiece. The Gospel openings featured elaborate carpet pages—abstract designs filling the entire surface with interlocking patterns. The text pages included illuminated initials that cascaded down the margins, incorporating figures of animals, saints, and mythological creatures. The colophon pages told the story of the book's creation, naming everyone who had contributed to its completion.\n\nPart Four: The Completion\n\nDecember 25th, 1453"
+        }
+      ],
+      "top_similarity_score": 0.0,
+      "average_similarity_score": 0.0
+    },
+    {
+      "question_id": 20,
+      "question": "What was the name of Swecha's collaborative community mapping project?",
+      "expected_answer": "Community Digital Mapping Initiative",
+      "retrieved_documents": [
+        {
+          "rank": 1,
+          "source": "story_16_the_architects_dream.txt",
+          "distance": 473.5872497558594,
+          "similarity_score": 0.0,
+          "content": "buildings, though none matched the significance of the market. He became a professor of architecture at the Barcelona School of Design, training students who would shape the city for decades to come.\n\nElena died on May 12th, 1905, at the age of fifty-four, from complications of pneumonia. Miguel never recovered from the loss—he continued to work, but colleagues noted a sadness that never fully lifted.\n\nHe died on September 24th, 1918—exactly thirty-six years after the market's opening—at the age of sixty-nine. According to his daughter Catalina, who was with him at the end, his final words were: \"Tell them the tiles were worth it.\"\n\nThe market was extensively renovated in 1998-2002, preserving Miguel's original design while updating infrastructure for modern needs. The ceramic tiles—now recognized as among the finest examples of Catalan decorative arts—were carefully restored by a team of specialists who spent three years on the project."
+        },
+        {
+          "rank": 2,
+          "source": "story_02_the_clockmakers_daughter.txt",
+          "distance": 473.91973876953125,
+          "similarity_score": 0.0,
+          "content": "exceptional. I hereby authorize a budget of twenty thousand florins for the completion of this project, with a bonus of five thousand more if it is completed ahead of schedule.\"\n\nPart Four: The Labor\n\nFrom June 1847 through August 1848, the Müller workshop was a hive of activity. Heinrich hired three additional journeymen—Franz Weber, Johann Holzer, and Karl Richter—to assist with the basic metalwork and carpentry. But the precision components, the heart of the clock, remained the exclusive domain of Heinrich and Margarethe.\n\nThey worked sixteen-hour days, seven days a week. Elisabeth managed the household and ensured that her husband and daughter ate regular meals and slept at least five hours per night.\n\nOn July 14th, 1847, tragedy struck. Heinrich, exhausted from months of intensive labor, collapsed in the workshop. The physician, Dr. Bernhard Fischer, diagnosed a weak heart and prescribed complete rest."
+        },
+        {
+          "rank": 3,
+          "source": "story_02_the_clockmakers_daughter.txt",
+          "distance": 473.98358154296875,
+          "similarity_score": 0.0,
+          "content": "uly 14th, 1847, tragedy struck. Heinrich, exhausted from months of intensive labor, collapsed in the workshop. The physician, Dr. Bernhard Fischer, diagnosed a weak heart and prescribed complete rest.\n\n\"He cannot work,\" Dr. Fischer told Elisabeth and Margarethe privately. \"If he continues at this pace, he will be dead within the year.\"\n\nElisabeth wept. Margarethe did not—she was already calculating.\n\n\"How much time does he have if he rests completely?\" she asked.\n\n\"Perhaps ten years, perhaps more. The heart is unpredictable.\"\n\nMargarethe made her decision that night. She would complete the imperial commission alone.\n\nFor the next thirteen months, Margarethe Müller worked with a dedication that bordered on obsession. She rose at four o'clock each morning and did not leave the workshop until midnight. Franz, Johann, and Karl followed her instructions to the letter, marveling at her skill and determination."
+        },
+        {
+          "rank": 4,
+          "source": "story_16_the_architects_dream.txt",
+          "distance": 474.146484375,
+          "similarity_score": 0.0,
+          "content": "hat traditional ceramics made possible. The roof incorporated a central clerestory that would flood the interior with light while avoiding the greenhouse effect that plagued covered markets in summer.\n\nBut the most innovative feature was the organization. Unlike traditional markets, which assigned permanent stalls, Miguel's design created flexible spaces that could be reconfigured based on seasonal needs. During the summer fruit harvest, the market could expand to accommodate increased vendors. In winter, the same space could host cultural events—concerts, exhibitions, celebrations.\n\n\"Barcelona is a city of seasons,\" Miguel concluded. \"A market should reflect that. My design is not merely a building, but a framework—adaptable, beautiful, and deeply Catalan.\""
+        },
+        {
+          "rank": 5,
+          "source": "story_16_the_architects_dream.txt",
+          "distance": 474.39056396484375,
+          "similarity_score": 0.0,
+          "content": "ed to complement the building's beauty. The ceremony was attended by city officials, prominent citizens, and thousands of ordinary Barcelonans who had watched the construction with hope and curiosity.\n\nThe building exceeded everyone's expectations. The iron frame soared overhead, elegant and strong. Light poured through the glass roof, illuminating the colorful tiles that decorated every surface. The flexible stall system functioned perfectly, accommodating vendors of every type while maintaining clear pathways for the crowds.\n\nMayor Rius Taulet delivered the opening address, praising the Council's wisdom in selecting Miguel's design. Then he invited the architect himself to speak.\n\nMiguel approached the podium, overwhelmed by the magnitude of what he was seeing—his vision made real, thousands of people gathered to celebrate it, his daughter Catalina perched on Elena's hip, pointing at the colorful tiles and laughing."
+        }
+      ],
+      "top_similarity_score": 0.0,
+      "average_similarity_score": 0.0
+    }
+  ]
+}

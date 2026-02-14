@@ -12,9 +12,9 @@ class Settings(BaseSettings):
     database_url_sync: str
     
     # Ollama
-    ollama_base_url: str = "http://localhost:11434"
-    ollama_embed_model: str = "nomic-embed-text"
-    ollama_llm_model: str = "llama3.2"
+    ollama_base_url: str = "http://127.0.0.1:11434"
+    ollama_embed_model: str = "embeddinggemma"
+    ollama_llm_model: str = "qwen2:0.5b"
     
     # ChromaDB
     chroma_persist_dir: str = "./chroma_db"

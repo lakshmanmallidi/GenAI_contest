@@ -12,11 +12,11 @@ from app.schemas.task import TokenClaimRequest, TokenClaimResponse
 # Hidden tokens that participants need to find in the ChromaDB
 # These are embedded in the documents they need to query
 VALID_TOKENS = {
-    "TOKEN_X7K9P2": "Found in AI fundamentals section",
-    "TOKEN_Q4M8N1": "Found in machine learning basics",
-    "TOKEN_R5J3W6": "Found in neural network documentation",
-    "TOKEN_L2V9H4": "Found in RAG implementation guide",
-    "TOKEN_Z8C1F3": "Found in advanced techniques section"
+    "137D79717764ED32D5DA4B4B301F32F81B2BF40F": "Found in story documents",
+    "PAT_2234234JLKSDJKFJKEJKSJKFSDJF2234": "Found in technical documentation",
+    "PAT_2234234JLKSDJKFJWREWREWRDFSDFEF2": "Found in Swecha reports",
+    "1234324KJ23HJ423HJHFHSKJFHJKWRKJ2JK23K4HK23": "Found in community documentation",
+    "2324SDFW2233EWWFWF": "Found in issues documentation"
 }
 
 POINTS_PER_TOKEN = 2

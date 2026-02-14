@@ -104,7 +104,7 @@ const Dashboard = () => {
     {
       taskNumber: 1,
       title: 'RAG Challenge',
-      description: 'Test your understanding of Retrieval-Augmented Generation by answering 15 questions about AI concepts. Your answers will be evaluated using semantic similarity.',
+      description: 'Test your understanding of Retrieval-Augmented Generation by answering 20 questions about historical stories and Swecha activities. Your answers will be evaluated using semantic similarity.',
       icon: RAGIcon,
       maxPoints: 10,
       route: '/tasks/rag',

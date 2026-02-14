@@ -86,7 +86,8 @@ const TokenTask = () => {
   const tokensFound = Math.floor(currentPoints / 2); // Each token = 2 points
 
   // API endpoint and examples
-  const apiEndpoint = 'http://localhost:5000/api/tasks/tokens/claim';
+  const apiUrl = import.meta.env.VITE_API_URL || 'https://zqeg5dyhyh.ap-south-1.awsapprunner.com/api';
+  const apiEndpoint = `${apiUrl}/tasks/tokens/claim`;
   
   const curlExample = `curl -X POST "${apiEndpoint}" \\
   -H "Content-Type: application/json" \\

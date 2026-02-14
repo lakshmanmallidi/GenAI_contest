@@ -38,14 +38,14 @@ async def get_rag_questions():
     """
     Get the list of RAG questions to answer.
     
-    Returns 15 questions about RAG concepts that participants need to answer.
+    Returns 20 questions about historical stories and Swecha activities that participants need to answer.
     Use these questions with your RAG system to find answers from the knowledge base.
     """
     questions = rag_evaluator.get_rag_questions()
     return {
         "task_number": 1,
         "task_name": "RAG Knowledge Evaluation",
-        "description": "Answer these 15 questions using your RAG implementation",
+        "description": "Answer these 20 questions using your RAG implementation",
         "max_points": 10,
         "questions": questions,
         "submission_format": {
@@ -479,7 +479,7 @@ async def get_all_tasks_status(
         TaskStatusResponse(
             task_number=1,
             task_name="RAG Knowledge Evaluation",
-            description="Answer 15 questions using your RAG system",
+            description="Answer 20 questions using your RAG system",
             max_points=10,
             current_points=team.task1_score,
             is_completed=team.task1_completed,

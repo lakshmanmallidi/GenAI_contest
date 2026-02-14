@@ -103,7 +103,8 @@ const RAGTask = () => {
     try {
       enqueueSnackbar('Preparing database download...', { variant: 'info' });
       
-      const response = await fetch('http://localhost:5000/api/tasks/rag/download-database', {
+      const apiUrl = import.meta.env.VITE_API_URL || 'https://zqeg5dyhyh.ap-south-1.awsapprunner.com/api';
+      const response = await fetch(`${apiUrl}/tasks/rag/download-database`, {
         method: 'GET',
       });
 
@@ -141,7 +142,8 @@ const RAGTask = () => {
   const currentPoints = taskStatus?.current_points || 0;
 
   // API endpoint and examples
-  const apiEndpoint = 'http://localhost:5000/api/tasks/rag/submit';
+  const apiUrl = import.meta.env.VITE_API_URL || 'https://zqeg5dyhyh.ap-south-1.awsapprunner.com/api';
+  const apiEndpoint = `${apiUrl}/tasks/rag/submit`;
   
   const curlExample = `curl -X POST "${apiEndpoint}" \\
   -H "Content-Type: application/json" \\
@@ -163,7 +165,7 @@ headers = {
     "Authorization": "Bearer YOUR_TOKEN_HERE"
 }
 
-# Prepare answers for all 15 questions
+# Prepare answers for all 20 questions
 answers = []
 for q in questions:
     answer = get_rag_answer(q)  # Your RAG logic
@@ -254,7 +256,7 @@ print(response.json())`;
           </Box>
 
           <Typography variant="body1" color="text.secondary">
-            Build a RAG system to answer 15 questions about AI concepts. Submit your answers via API for scoring. 
+            Build a RAG system to answer 20 questions about historical stories and Swecha activities. Submit your answers via API for scoring. 
             This is a code-driven challenge - automate your RAG pipeline!
           </Typography>
         </MotionBox>
@@ -333,7 +335,7 @@ print(response.json())`;
                   </StepLabel>
                   <StepContent>
                     <Typography variant="body2" color="text.secondary" sx={{ mb: 2 }}>
-                      Fetch the 15 RAG questions from the API endpoint:
+                      Fetch the 20 RAG questions from the API endpoint:
                     </Typography>
                     <Paper
                       sx={{
@@ -347,13 +349,13 @@ print(response.json())`;
                       <Button
                         size="small"
                         startIcon={<CopyIcon />}
-                        onClick={() => copyToClipboard('http://localhost:5000/api/tasks/rag/questions')}
+                        onClick={() => copyToClipboard(`${apiUrl}/tasks/rag/questions`)}
                         sx={{ position: 'absolute', top: 8, right: 8, fontSize: '0.75rem' }}
                       >
                         Copy
                       </Button>
                       <Typography variant="body2" sx={{ color: '#10b981', fontFamily: 'monospace' }}>
-                        GET http://localhost:5000/api/tasks/rag/questions
+                        GET {apiUrl}/tasks/rag/questions
                       </Typography>
                     </Paper>
                     <Typography variant="body2" color="text.secondary">

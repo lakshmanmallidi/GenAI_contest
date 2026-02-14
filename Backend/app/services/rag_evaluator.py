@@ -1,8 +1,9 @@
 """RAG Evaluation service for Task 1."""
 import httpx
-from typing import List, Tuple
+from typing import List, Tuple, Dict, Optional
 from uuid import UUID
 import json
+import os
 
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -19,70 +20,75 @@ from app.schemas.task import (
 
 settings = get_settings()
 
-# Expected answers for the 15 RAG questions
-# These are the "ground truth" answers that will be compared against
-EXPECTED_ANSWERS = {
-    1: {
-        "question": "What is RAG (Retrieval-Augmented Generation)?",
-        "answer": "RAG is a technique that combines retrieval-based methods with generative AI models. It retrieves relevant documents from a knowledge base and uses them as context for the language model to generate more accurate and grounded responses."
-    },
-    2: {
-        "question": "What are vector embeddings?",
-        "answer": "Vector embeddings are numerical representations of text, images, or other data in a high-dimensional space where similar items are positioned closer together. They enable semantic search and similarity comparisons."
-    },
-    3: {
-        "question": "How does ChromaDB store and retrieve documents?",
-        "answer": "ChromaDB stores documents along with their vector embeddings in a database. When querying, it converts the query to an embedding and performs similarity search to find the most relevant documents based on cosine similarity or other distance metrics."
-    },
-    4: {
-        "question": "What is the role of an embedding model in RAG systems?",
-        "answer": "The embedding model converts text into dense vector representations. It transforms both documents during indexing and queries during retrieval into the same vector space, enabling semantic similarity search."
-    },
-    5: {
-        "question": "What is semantic search and how does it differ from keyword search?",
-        "answer": "Semantic search understands the meaning and intent behind a query, finding relevant results even without exact keyword matches. Keyword search only matches exact words or phrases, missing semantically similar content."
-    },
-    6: {
-        "question": "What is chunking in RAG and why is it important?",
-        "answer": "Chunking is the process of splitting large documents into smaller, manageable pieces for embedding and retrieval. It's important because embedding models have token limits and smaller chunks provide more focused, relevant context."
-    },
-    7: {
-        "question": "How do you handle hallucinations in RAG systems?",
-        "answer": "Hallucinations can be reduced by improving retrieval quality, using better prompts that instruct the model to only use provided context, implementing fact-checking mechanisms, and setting appropriate temperature values."
-    },
-    8: {
-        "question": "What is the difference between dense and sparse retrieval?",
-        "answer": "Dense retrieval uses neural network embeddings for semantic similarity matching. Sparse retrieval uses traditional methods like TF-IDF or BM25 with exact token matching. Dense retrieval captures semantic meaning while sparse is better for exact terms."
-    },
-    9: {
-        "question": "What is hybrid search in the context of RAG?",
-        "answer": "Hybrid search combines dense and sparse retrieval methods to leverage benefits of both. It merges results from semantic embedding search and keyword-based search to improve overall retrieval accuracy."
-    },
-    10: {
-        "question": "How does context window size affect RAG performance?",
-        "answer": "Context window size determines how much retrieved content can be passed to the LLM. Larger windows allow more context but may dilute relevance. Smaller windows are more focused but may miss important information. Balance is key."
-    },
-    11: {
-        "question": "What is reranking in RAG pipelines?",
-        "answer": "Reranking is a second-stage retrieval step that uses a more sophisticated model to re-order initially retrieved documents based on relevance. It improves precision by promoting the most relevant documents to the top."
-    },
-    12: {
-        "question": "What are the key metrics for evaluating RAG systems?",
-        "answer": "Key metrics include retrieval accuracy (precision, recall, MRR), generation quality (BLEU, ROUGE), faithfulness to retrieved context, answer relevance, and latency. Ground truth comparison and human evaluation are also important."
-    },
-    13: {
-        "question": "How do you optimize vector database performance?",
-        "answer": "Optimization strategies include using appropriate index types (HNSW, IVF), tuning parameters like ef_search and nprobe, implementing caching, batching queries, choosing optimal embedding dimensions, and using quantization."
-    },
-    14: {
-        "question": "What is the importance of metadata in RAG systems?",
-        "answer": "Metadata enables filtering and faceted search, improves retrieval accuracy by adding context, allows for access control, helps track document sources for citations, and enables time-based or category-based filtering."
-    },
-    15: {
-        "question": "How do you handle document updates in a RAG system?",
-        "answer": "Document updates require re-embedding modified content, implementing versioning, maintaining document IDs for updates vs new inserts, using incremental indexing when possible, and ensuring consistency between source and vector store."
-    }
-}
+# Path to precomputed embeddings file
+EMBEDDINGS_FILE = os.path.join(
+    os.path.dirname(__file__), 
+    "..", 
+    "..", 
+    "data", 
+    "expected_answer_embeddings.json"
+)
+
+# Cache for precomputed embeddings
+_precomputed_embeddings: Optional[Dict] = None
+
+# Cache for expected answers loaded from precomputed file
+_expected_answers: Optional[Dict] = None
+
+
+def load_precomputed_embeddings() -> Dict:
+    """
+    Load precomputed embeddings from file.
+    This is called once at startup to cache all expected answer embeddings.
+    """
+    global _precomputed_embeddings, _expected_answers
+    
+    if _precomputed_embeddings is not None:
+        return _precomputed_embeddings
+    
+    try:
+        if os.path.exists(EMBEDDINGS_FILE):
+            with open(EMBEDDINGS_FILE, 'r', encoding='utf-8') as f:
+                _precomputed_embeddings = json.load(f)
+            
+            # Build EXPECTED_ANSWERS from the loaded embeddings
+            _expected_answers = {}
+            embeddings_data = _precomputed_embeddings.get('embeddings', {})
+            for question_num_str, data in embeddings_data.items():
+                question_num = int(question_num_str)
+                _expected_answers[question_num] = {
+                    "question": data.get("question", ""),
+                    "answer": data.get("answer", "")
+                }
+            
+            print(f"✅ Loaded {len(_expected_answers)} precomputed answer embeddings")
+            print(f"   Model: {_precomputed_embeddings.get('model_embedding', 'unknown')}")
+            return _precomputed_embeddings
+        else:
+            print(f"⚠️  Precomputed embeddings file not found: {EMBEDDINGS_FILE}")
+            print("   Embeddings will be computed on-the-fly (slower)")
+            _expected_answers = {}
+            return {"embeddings": {}}
+    except Exception as e:
+        print(f"⚠️  Error loading precomputed embeddings: {e}")
+        print("   Embeddings will be computed on-the-fly (slower)")
+        _expected_answers = {}
+        return {"embeddings": {}}
+
+
+def get_precomputed_embedding(question_num: int) -> Optional[List[float]]:
+    """
+    Get precomputed embedding for an expected answer.
+    Returns None if not available.
+    """
+    embeddings_data = load_precomputed_embeddings()
+    embeddings = embeddings_data.get("embeddings", {})
+    
+    question_data = embeddings.get(str(question_num))
+    if question_data:
+        return question_data.get("embedding")
+    
+    return None
 
 
 async def get_embedding(text: str) -> List[float]:
@@ -110,11 +116,37 @@ def cosine_similarity(vec1: List[float], vec2: List[float]) -> float:
         return 0.0
     
     dot_product = sum(a * b for a, b in zip(vec1, vec2))
-    norm1 = sum(a * a for a in vec1) ** 0.5
-    norm2 = sum(b * b for b in vec2) ** 0.5
+    magnitude1 = sum(a * a for a in vec1) ** 0.5
+    magnitude2 = sum(b * b for b in vec2) ** 0.5
     
-    if norm1 == 0 or norm2 == 0:
+    if magnitude1 == 0 or magnitude2 == 0:
         return 0.0
+    
+    return dot_product / (magnitude1 * magnitude2)
+
+
+def get_expected_answers() -> Dict:
+    """Get expected answers dictionary. Loads from precomputed file if available."""
+    global _expected_answers
+    
+    if _expected_answers is None:
+        load_precomputed_embeddings()
+    
+    return _expected_answers or {}
+
+
+async def evaluate_answer(question_num: int, submitted_answer: str) -> Tuple[float, float, str]:
+    """
+    Evaluate a single answer against expected answer.
+    Uses precomputed embeddings for expected answers to speed up evaluation.
+    Returns: (similarity_score, points_earned, feedback)
+    """
+    expected_answers = get_expected_answers()
+    
+    if question_num not in expected_answers:
+        return 0.0, 0.0, "Invalid question number"
+    
+    expected = expected_answers
     
     return dot_product / (norm1 * norm2)
 
@@ -122,6 +154,7 @@ def cosine_similarity(vec1: List[float], vec2: List[float]) -> float:
 async def evaluate_answer(question_num: int, submitted_answer: str) -> Tuple[float, float, str]:
     """
     Evaluate a single answer against expected answer.
+    Uses precomputed embeddings for expected answers to speed up evaluation.
     Returns: (similarity_score, points_earned, feedback)
     """
     if question_num not in EXPECTED_ANSWERS:
@@ -129,8 +162,15 @@ async def evaluate_answer(question_num: int, submitted_answer: str) -> Tuple[flo
     
     expected = EXPECTED_ANSWERS[question_num]["answer"]
     
-    # Get embeddings
-    expected_embedding = await get_embedding(expected)
+    # Try to get precomputed embedding for expected answer
+    expected_embedding = get_precomputed_embedding(question_num)
+    
+    # If precomputed embedding not available, compute it on-the-fly
+    if expected_embedding is None:
+        print(f"  Computing embedding for expected answer {question_num} on-the-fly...")
+        expected_embedding = await get_embedding(expected)
+    
+    # Always compute embedding for submitted answer (can't precompute these)
     submitted_embedding = await get_embedding(submitted_answer)
     
     if not expected_embedding or not submitted_embedding:
@@ -139,8 +179,8 @@ async def evaluate_answer(question_num: int, submitted_answer: str) -> Tuple[flo
     else:
         similarity = cosine_similarity(expected_embedding, submitted_embedding)
     
-    # Calculate points (max ~0.67 per question, total 10 for 15 questions)
-    max_points_per_question = 10.0 / 15.0  # ~0.667
+    # Calculate points (max 0.5 per question, total 10 for 20 questions)
+    max_points_per_question = 10.0 / 20.0  # 0.5
     
     if similarity >= 0.90:
         points = max_points_per_question
@@ -215,7 +255,7 @@ async def evaluate_rag_submission(
     
     for i, qa in enumerate(request.answers, 1):
         question_num = i
-        if question_num > 15:
+        if question_num > 20:
             break
             
         similarity, points, feedback = await evaluate_answer(question_num, qa.answer)
@@ -273,3 +313,14 @@ def get_rag_questions() -> List[dict]:
         {"number": num, "question": data["question"]}
         for num, data in EXPECTED_ANSWERS.items()
     ]
+
+
+# Preload embeddings when this module is imported
+# This ensures they're cached and ready for use
+def init_embeddings():
+    """Initialize by loading precomputed embeddings into cache."""
+    load_precomputed_embeddings()
+
+
+# Auto-initialize on import
+init_embeddings()

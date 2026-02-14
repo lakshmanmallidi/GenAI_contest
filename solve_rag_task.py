@@ -16,7 +16,7 @@ import json
 
 # Configuration
 API_BASE_URL = "http://localhost:5000/api"
-OLLAMA_BASE_URL = "http://localhost:11434"
+OLLAMA_BASE_URL = "http://ragmaster.swechaap.org:11434"
 OLLAMA_EMBED_MODEL = "nomic-embed-text"
 OLLAMA_LLM_MODEL = "qwen2:0.5b"  # or any other model you have
 

@@ -18,7 +18,6 @@ class Settings(BaseSettings):
     
     # ChromaDB
     chroma_persist_dir: str = "./chroma_db"
-    chroma_collection_name: str = "workshop_rag"
     
     # JWT
     jwt_secret_key: str
@@ -39,6 +38,8 @@ class Settings(BaseSettings):
     @property
     def cors_origins_list(self) -> List[str]:
         """Parse CORS origins from comma-separated string."""
+        if self.cors_origins.strip() == "*":
+            return ["*"]
         return [origin.strip() for origin in self.cors_origins.split(",")]
     
     class Config:

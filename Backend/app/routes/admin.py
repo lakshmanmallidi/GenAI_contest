@@ -2,7 +2,6 @@
 from fastapi import APIRouter, Depends, HTTPException, status
 from fastapi.security import HTTPBearer, HTTPAuthorizationCredentials
 from sqlalchemy.ext.asyncio import AsyncSession
-from uuid import UUID
 from typing import List
 
 from app.database import get_db
@@ -95,7 +94,7 @@ async def get_all_teams(
 
 @router.get("/teams/{team_id}")
 async def get_team_detail(
-    team_id: UUID,
+    team_id: str,
     admin: bool = Depends(verify_admin),
     db: AsyncSession = Depends(get_db)
 ):
@@ -174,7 +173,7 @@ async def get_all_submissions(
 
 @router.post("/teams/{team_id}/reset")
 async def reset_team(
-    team_id: UUID,
+    team_id: str,
     request: AdminResetTeamRequest,
     admin: bool = Depends(verify_admin),
     db: AsyncSession = Depends(get_db)
@@ -205,7 +204,7 @@ async def reset_team(
 
 @router.delete("/teams/{team_id}")
 async def delete_team(
-    team_id: UUID,
+    team_id: str,
     admin: bool = Depends(verify_admin),
     db: AsyncSession = Depends(get_db)
 ):

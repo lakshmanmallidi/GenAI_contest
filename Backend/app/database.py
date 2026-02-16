@@ -1,20 +1,30 @@
 """Database configuration and session management."""
 from sqlalchemy.ext.asyncio import create_async_engine, AsyncSession, async_sessionmaker
 from sqlalchemy.orm import declarative_base
-from sqlalchemy import create_engine
+from sqlalchemy import create_engine, event
 from sqlalchemy.orm import sessionmaker
 from app.config import get_settings
 
 settings = get_settings()
 
+# Check if using SQLite
+is_sqlite = settings.database_url.startswith("sqlite")
+
 # Async engine for FastAPI
-async_engine = create_async_engine(
-    settings.database_url,
-    echo=settings.debug,
-    pool_pre_ping=True,
-    pool_size=10,
-    max_overflow=20,
-)
+if is_sqlite:
+    async_engine = create_async_engine(
+        settings.database_url,
+        echo=settings.debug,
+        connect_args={"check_same_thread": False},
+    )
+else:
+    async_engine = create_async_engine(
+        settings.database_url,
+        echo=settings.debug,
+        pool_pre_ping=True,
+        pool_size=10,
+        max_overflow=20,
+    )
 
 # Async session factory
 AsyncSessionLocal = async_sessionmaker(
@@ -26,11 +36,18 @@ AsyncSessionLocal = async_sessionmaker(
 )
 
 # Sync engine for scripts and migrations
-sync_engine = create_engine(
-    settings.database_url_sync,
-    echo=settings.debug,
-    pool_pre_ping=True,
-)
+if is_sqlite:
+    sync_engine = create_engine(
+        settings.database_url_sync,
+        echo=settings.debug,
+        connect_args={"check_same_thread": False},
+    )
+else:
+    sync_engine = create_engine(
+        settings.database_url_sync,
+        echo=settings.debug,
+        pool_pre_ping=True,
+    )
 
 SyncSessionLocal = sessionmaker(
     bind=sync_engine,

@@ -157,10 +157,11 @@ async def evaluate_answer(question_num: int, submitted_answer: str) -> Tuple[flo
     Uses precomputed embeddings for expected answers to speed up evaluation.
     Returns: (similarity_score, points_earned, feedback)
     """
-    if question_num not in EXPECTED_ANSWERS:
+    expected_answers = get_expected_answers()
+    if question_num not in expected_answers:
         return 0.0, 0.0, "Invalid question number"
     
-    expected = EXPECTED_ANSWERS[question_num]["answer"]
+    expected = expected_answers[question_num]["answer"]
     
     # Try to get precomputed embedding for expected answer
     expected_embedding = get_precomputed_embedding(question_num)
@@ -309,9 +310,10 @@ async def evaluate_rag_submission(
 
 def get_rag_questions() -> List[dict]:
     """Get the list of RAG questions for participants."""
+    expected_answers = get_expected_answers()
     return [
         {"number": num, "question": data["question"]}
-        for num, data in EXPECTED_ANSWERS.items()
+        for num, data in expected_answers.items()
     ]
 
 

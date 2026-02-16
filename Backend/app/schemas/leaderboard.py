@@ -1,14 +1,13 @@
 """Leaderboard schemas."""
 from pydantic import BaseModel
 from typing import List, Optional
-from uuid import UUID
 from datetime import datetime
 
 
 class LeaderboardEntry(BaseModel):
     """Schema for a single leaderboard entry."""
     rank: int
-    team_id: UUID
+    team_id: str
     team_name: str
     total_score: int
     task1_score: int
@@ -46,7 +45,7 @@ class AdminLoginResponse(BaseModel):
 
 class AdminTeamDetail(BaseModel):
     """Schema for admin team detail view."""
-    id: UUID
+    id: str
     team_name: str
     team_code: str
     total_score: int
@@ -81,9 +80,9 @@ class AdminDashboardStats(BaseModel):
 
 class AdminSubmissionDetail(BaseModel):
     """Schema for admin submission detail."""
-    id: UUID
+    id: str
     team_name: str
-    team_id: UUID
+    team_id: str
     task_number: int
     task_type: str
     score: int

@@ -1,7 +1,6 @@
 """Team schemas."""
 from pydantic import BaseModel
 from typing import List, Optional
-from uuid import UUID
 from datetime import datetime
 
 
@@ -28,7 +27,7 @@ class TeamStatus(BaseModel):
 
 class TeamDetail(TeamBase, TeamScore, TeamStatus):
     """Detailed team schema."""
-    id: UUID
+    id: str
     created_at: datetime
     updated_at: datetime
     participant_count: int

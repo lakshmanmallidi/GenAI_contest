@@ -1,11 +1,12 @@
 """Task routes for all three challenges."""
-from fastapi import APIRouter, Depends, HTTPException, status
+from fastapi import APIRouter, Depends, HTTPException, status, Request
 from fastapi.responses import StreamingResponse
 from sqlalchemy.ext.asyncio import AsyncSession
 from typing import List
 import zipfile
 import io
 import os
+import json
 from pathlib import Path
 
 from app.database import get_db
@@ -68,7 +69,7 @@ async def submit_rag_answers(
     
     - **team_id**: Your team's UUID
     - **team_name**: Your team name (must match registered name)
-    - **answers**: List of 15 question-answer pairs
+    - **answers**: List of 20 question-answer pairs
     
     Each answer is evaluated for semantic similarity against expected answers.
     Partial scoring is applied based on similarity:
@@ -96,16 +97,15 @@ async def download_rag_database():
     
     This database contains embedded company policy documents that you'll use
     to answer the RAG task questions. The database is in ChromaDB format
-    and uses nomic-embed-text embeddings via Ollama.
+    and uses embeddinggemma embeddings via Ollama.
     
     Returns a ZIP file containing:
     - ChromaDB persistent storage files
     - README with usage instructions
-    - Collection name: company_policies
     """
     try:
         # Path to the database directory
-        db_path = Path(__file__).parent.parent.parent / "data" / "company_policies_db"
+        db_path = Path(__file__).parent.parent.parent / "data" / "chroma_db"
         
         if not db_path.exists():
             raise HTTPException(
@@ -133,7 +133,7 @@ async def download_rag_database():
             zip_buffer,
             media_type="application/zip",
             headers={
-                "Content-Disposition": "attachment; filename=company_policies_db.zip"
+                "Content-Disposition": "attachment; filename=chroma_db.zip"
             }
         )
         
@@ -199,12 +199,14 @@ async def get_mcp_info():
 
 
 @router.get("/mcp/download")
-async def download_mcp_server():
+async def download_mcp_server(request: Request):
     """
     Download the MCP server as a zip file.
     
     This endpoint provides the MCP server code that teams need to run locally
     and connect to via VS Code Copilot for Task 2.
+    
+    The config.json is dynamically generated with the correct backend URL.
     """
     try:
         # Get the path to the mcp_server directory
@@ -217,6 +219,18 @@ async def download_mcp_server():
                 detail="MCP server directory not found"
             )
         
+        # Generate backend URL from request
+        # Get the base URL from the request
+        base_url = str(request.base_url).rstrip('/')
+        backend_api_url = f"{base_url}/api"
+        
+        # Create dynamic config
+        dynamic_config = {
+            "backend_url": backend_api_url,
+            "server_name": "genai-workshop-mcp",
+            "version": "1.0.0"
+        }
+        
         # Create an in-memory zip file
         zip_buffer = io.BytesIO()
         
@@ -227,14 +241,20 @@ async def download_mcp_server():
                 dirs[:] = [d for d in dirs if d not in ['venv', 'venv1', '__pycache__', '.venv']]
                 
                 for file in files:
-                    # Skip .pyc files
+                    # Skip .pyc files and existing config.json (we'll add our own)
                     if file.endswith('.pyc'):
+                        continue
+                    if file == 'config.json':
                         continue
                     
                     file_path = Path(root) / file
                     # Get relative path from mcp_server directory
                     arcname = file_path.relative_to(mcp_server_dir.parent)
                     zip_file.write(file_path, arcname)
+            
+            # Add dynamically generated config.json
+            config_json_str = json.dumps(dynamic_config, indent=2)
+            zip_file.writestr("mcp_server/config.json", config_json_str)
         
         # Seek to the beginning of the BytesIO buffer
         zip_buffer.seek(0)
@@ -244,7 +264,7 @@ async def download_mcp_server():
             io.BytesIO(zip_buffer.getvalue()),
             media_type="application/zip",
             headers={
-                "Content-Disposition": "attachment; filename=mcp_server.zip"
+                "Content-Disposition": "attachment; filename=mcp_context.zip"
             }
         )
     
@@ -331,14 +351,13 @@ async def get_code_breaker_info(
     """
     Get information about the Code Breaker challenge and solved puzzles.
     """
-    from uuid import UUID
     from app.models.submission import TaskSubmission
     from sqlalchemy import select
     
     # Get solved puzzles
     solved_result = await db.execute(
         select(TaskSubmission).where(
-            TaskSubmission.team_id == UUID(team_id),
+            TaskSubmission.team_id == team_id,
             TaskSubmission.task_type == "mcp_tool3",
             TaskSubmission.is_successful == "success"
         )

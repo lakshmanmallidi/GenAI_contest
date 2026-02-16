@@ -4,6 +4,8 @@ import { motion } from 'framer-motion';
 const MotionBox = motion.create(Box);
 
 const AnimatedBackground = ({ variant = 'default' }) => {
+  const isLight = variant === 'light';
+  
   const particles = Array.from({ length: 20 }, (_, i) => ({
     id: i,
     size: Math.random() * 4 + 2,
@@ -12,6 +14,12 @@ const AnimatedBackground = ({ variant = 'default' }) => {
     duration: Math.random() * 20 + 10,
     delay: Math.random() * 5,
   }));
+
+  const getBackground = () => {
+    if (isLight) return '#ffffff';
+    if (variant === 'gradient') return 'linear-gradient(135deg, #0f172a 0%, #1e1b4b 50%, #0f172a 100%)';
+    return '#0f172a';
+  };
 
   return (
     <Box
@@ -23,9 +31,7 @@ const AnimatedBackground = ({ variant = 'default' }) => {
         bottom: 0,
         overflow: 'hidden',
         zIndex: -1,
-        background: variant === 'gradient'
-          ? 'linear-gradient(135deg, #0f172a 0%, #1e1b4b 50%, #0f172a 100%)'
-          : '#0f172a',
+        background: getBackground(),
       }}
     >
       {/* Gradient orbs */}
@@ -47,7 +53,9 @@ const AnimatedBackground = ({ variant = 'default' }) => {
           width: '50vw',
           height: '50vw',
           borderRadius: '50%',
-          background: 'radial-gradient(circle, rgba(99, 102, 241, 0.15) 0%, transparent 70%)',
+          background: isLight 
+            ? 'radial-gradient(circle, rgba(99, 102, 241, 0.08) 0%, transparent 70%)'
+            : 'radial-gradient(circle, rgba(99, 102, 241, 0.15) 0%, transparent 70%)',
           filter: 'blur(60px)',
         }}
       />

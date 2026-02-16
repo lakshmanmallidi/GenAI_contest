@@ -1,7 +1,6 @@
 """Leaderboard service for real-time rankings."""
 from typing import List
 from datetime import datetime
-from uuid import UUID
 
 from sqlalchemy import select, func, desc
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -55,7 +54,7 @@ async def get_leaderboard(db: AsyncSession, limit: int = 50) -> LeaderboardRespo
     )
 
 
-async def get_team_rank(db: AsyncSession, team_id: UUID) -> int:
+async def get_team_rank(db: AsyncSession, team_id: str) -> int:
     """Get a specific team's current rank."""
     result = await db.execute(
         select(Team)
@@ -213,7 +212,7 @@ async def get_admin_submissions(
 
 async def reset_team_scores(
     db: AsyncSession,
-    team_id: UUID,
+    team_id: str,
     reset_scores: bool = True,
     reset_submissions: bool = False,
     reset_tokens: bool = False

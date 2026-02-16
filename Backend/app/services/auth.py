@@ -31,11 +31,11 @@ def generate_team_code(length: int = 6) -> str:
     return ''.join(secrets.choice(characters) for _ in range(length))
 
 
-def create_access_token(team_id: UUID, team_name: str) -> str:
+def create_access_token(team_id: str, team_name: str) -> str:
     """Create JWT access token for a team."""
     expire = datetime.utcnow() + timedelta(hours=settings.jwt_expiration_hours)
     to_encode = {
-        "sub": str(team_id),
+        "sub": team_id,
         "team_name": team_name,
         "exp": expire,
         "type": "team"
@@ -63,7 +63,7 @@ def verify_token(token: str) -> Optional[dict]:
         return None
 
 
-async def get_team_by_id(db: AsyncSession, team_id: UUID) -> Optional[Team]:
+async def get_team_by_id(db: AsyncSession, team_id: str) -> Optional[Team]:
     """Get team by ID with participants loaded."""
     result = await db.execute(
         select(Team)
@@ -140,7 +140,7 @@ async def login_team(db: AsyncSession, request: TeamLoginRequest) -> Optional[Te
     )
 
 
-async def get_team_info(db: AsyncSession, team_id: UUID) -> Optional[TeamMeResponse]:
+async def get_team_info(db: AsyncSession, team_id: str) -> Optional[TeamMeResponse]:
     """Get current team information."""
     team = await get_team_by_id(db, team_id)
     if not team:
@@ -167,7 +167,7 @@ async def get_team_info(db: AsyncSession, team_id: UUID) -> Optional[TeamMeRespo
     )
 
 
-async def validate_team(db: AsyncSession, team_id: UUID, team_name: str) -> Optional[Team]:
+async def validate_team(db: AsyncSession, team_id: str, team_name: str) -> Optional[Team]:
     """Validate that team exists and name matches."""
     team = await get_team_by_id(db, team_id)
     if not team:

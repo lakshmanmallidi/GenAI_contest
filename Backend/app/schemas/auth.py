@@ -1,7 +1,6 @@
 """Authentication schemas."""
 from pydantic import BaseModel, Field
 from typing import List, Optional
-from uuid import UUID
 from datetime import datetime
 
 
@@ -19,7 +18,7 @@ class TeamRegisterRequest(BaseModel):
 
 class TeamRegisterResponse(BaseModel):
     """Schema for team registration response."""
-    id: UUID
+    id: str
     team_name: str
     team_code: str
     message: str
@@ -38,13 +37,13 @@ class TeamLoginResponse(BaseModel):
     """Schema for team login response."""
     access_token: str
     token_type: str = "bearer"
-    team_id: UUID
+    team_id: str
     team_name: str
 
 
 class ParticipantResponse(BaseModel):
     """Schema for participant response."""
-    id: UUID
+    id: str
     name: str
     email: Optional[str]
     
@@ -54,7 +53,7 @@ class ParticipantResponse(BaseModel):
 
 class TeamMeResponse(BaseModel):
     """Schema for current team info response."""
-    id: UUID
+    id: str
     team_name: str
     team_code: str
     total_score: int

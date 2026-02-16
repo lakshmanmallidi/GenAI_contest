@@ -1,4 +1,5 @@
 venv/
+.venv/
 TestTeam_Solutions/venv/
 Frontend/node_modules/
 Backend/venv/
@@ -11,3 +12,5 @@ Backend/issues_html/
 **/__MACOSX/**
 **__pycache__/**
 *.pyc
+Backend/data/workshop.db
+Backend/data/chroma_db

@@ -32,7 +32,7 @@ settings = Settings()
 # Paths
 QUESTIONS_PATH = Path(__file__).parent.parent.parent / "data" / "rag_questions.json"
 OUTPUT_PATH = Path(__file__).parent.parent.parent / "data" / "expected_answer_embeddings.json"
-DB_PATH = Path(__file__).parent.parent.parent / "data" / "company_policies_db"
+DB_PATH = Path(__file__).parent.parent.parent / "data" / "chroma_db"
 
 # Configuration
 OLLAMA_BASE_URL = settings.ollama_base_url

@@ -151,7 +151,7 @@ const Admin = () => {
   if (!authenticated) {
     return (
       <Box sx={{ minHeight: '100vh' }}>
-        <AnimatedBackground />
+        <AnimatedBackground variant="light" />
         <Container maxWidth="sm" sx={{ pt: 12 }}>
           <MotionBox
             initial={{ opacity: 0, y: 20 }}
@@ -173,10 +173,10 @@ const Admin = () => {
               >
                 <AdminIcon sx={{ fontSize: 40, color: 'white' }} />
               </Box>
-              <Typography variant="h3" sx={{ fontWeight: 700, mb: 1 }}>
+              <Typography variant="h3" sx={{ fontWeight: 700, mb: 1, color: '#1e293b' }}>
                 Admin Panel
               </Typography>
-              <Typography variant="body1" color="text.secondary">
+              <Typography variant="body1" sx={{ color: '#64748b' }}>
                 Enter admin secret key to continue
               </Typography>
             </Box>
@@ -188,8 +188,9 @@ const Admin = () => {
               sx={{
                 p: 4,
                 borderRadius: 4,
-                background: 'rgba(30, 41, 59, 0.9)',
-                border: '1px solid rgba(255, 255, 255, 0.1)',
+                background: '#ffffff',
+                border: '1px solid rgba(0, 0, 0, 0.1)',
+                boxShadow: '0 4px 20px rgba(0, 0, 0, 0.08)',
               }}
             >
               {error && (
@@ -204,7 +205,15 @@ const Admin = () => {
                 label="Admin Secret Key"
                 value={secretKey}
                 onChange={(e) => setSecretKey(e.target.value)}
-                sx={{ mb: 3 }}
+                sx={{ 
+                  mb: 3,
+                  '& .MuiInputLabel-root': { color: '#64748b' },
+                  '& .MuiOutlinedInput-root': {
+                    '& fieldset': { borderColor: '#cbd5e1' },
+                    '&:hover fieldset': { borderColor: '#6366f1' },
+                  },
+                  '& .MuiInputBase-input': { color: '#1e293b' },
+                }}
                 onKeyPress={(e) => e.key === 'Enter' && handleLogin()}
               />
 
@@ -233,7 +242,7 @@ const Admin = () => {
 
   return (
     <Box sx={{ minHeight: '100vh' }}>
-      <AnimatedBackground />
+      <AnimatedBackground variant="light" />
 
       <Container maxWidth="lg" sx={{ pt: { xs: 2, sm: 3, md: 4 }, pb: { xs: 4, md: 8 }, px: { xs: 1, sm: 2, md: 3 } }}>
         {/* Header */}
@@ -258,10 +267,10 @@ const Admin = () => {
                 <AdminIcon sx={{ color: 'white', fontSize: 28 }} />
               </Box>
               <Box>
-                <Typography variant="h4" sx={{ fontWeight: 700, fontSize: { xs: '1.25rem', sm: '1.5rem', md: '2.125rem' } }}>
+                <Typography variant="h4" sx={{ fontWeight: 700, color: '#1e293b', fontSize: { xs: '1.25rem', sm: '1.5rem', md: '2.125rem' } }}>
                   Admin Dashboard
                 </Typography>
-                <Typography variant="body2" color="text.secondary">
+                <Typography variant="body2" sx={{ color: '#64748b' }}>
                   Manage teams and monitor contest progress
                 </Typography>
               </Box>
@@ -271,6 +280,7 @@ const Admin = () => {
                 startIcon={<RefreshIcon />}
                 onClick={fetchDashboardData}
                 variant="outlined"
+                sx={{ color: '#1e293b', borderColor: '#cbd5e1' }}
               >
                 Refresh
               </Button>
@@ -296,15 +306,16 @@ const Admin = () => {
                 sx={{
                   p: 3,
                   borderRadius: 3,
-                  background: 'rgba(99, 102, 241, 0.15)',
-                  border: '1px solid rgba(99, 102, 241, 0.3)',
+                  background: '#ffffff',
+                  border: '2px solid #6366f1',
+                  boxShadow: '0 4px 12px rgba(0, 0, 0, 0.08)',
                 }}
               >
-                <TeamsIcon sx={{ color: 'primary.main', mb: 1 }} />
-                <Typography variant="h3" sx={{ fontWeight: 700, color: 'primary.main', fontSize: { xs: '1.5rem', md: '3rem' } }}>
+                <TeamsIcon sx={{ color: '#6366f1', mb: 1 }} />
+                <Typography variant="h3" sx={{ fontWeight: 700, color: '#1e293b', fontSize: { xs: '1.5rem', md: '3rem' } }}>
                   {dashboard.total_teams}
                 </Typography>
-                <Typography variant="body2" color="text.secondary">
+                <Typography variant="body2" sx={{ color: '#64748b' }}>
                   Total Teams
                 </Typography>
               </MotionPaper>
@@ -318,15 +329,16 @@ const Admin = () => {
                 sx={{
                   p: 3,
                   borderRadius: 3,
-                  background: 'rgba(16, 185, 129, 0.15)',
-                  border: '1px solid rgba(16, 185, 129, 0.3)',
+                  background: '#ffffff',
+                  border: '2px solid #10b981',
+                  boxShadow: '0 4px 12px rgba(0, 0, 0, 0.08)',
                 }}
               >
-                <TasksIcon sx={{ color: 'secondary.main', mb: 1 }} />
-                <Typography variant="h3" sx={{ fontWeight: 700, color: 'secondary.main', fontSize: { xs: '1.5rem', md: '3rem' } }}>
+                <TasksIcon sx={{ color: '#10b981', mb: 1 }} />
+                <Typography variant="h3" sx={{ fontWeight: 700, color: '#1e293b', fontSize: { xs: '1.5rem', md: '3rem' } }}>
                   {dashboard.total_submissions}
                 </Typography>
-                <Typography variant="body2" color="text.secondary">
+                <Typography variant="body2" sx={{ color: '#64748b' }}>
                   Submissions
                 </Typography>
               </MotionPaper>
@@ -340,15 +352,16 @@ const Admin = () => {
                 sx={{
                   p: 3,
                   borderRadius: 3,
-                  background: 'rgba(245, 158, 11, 0.15)',
-                  border: '1px solid rgba(245, 158, 11, 0.3)',
+                  background: '#ffffff',
+                  border: '2px solid #f59e0b',
+                  boxShadow: '0 4px 12px rgba(0, 0, 0, 0.08)',
                 }}
               >
-                <StatsIcon sx={{ color: 'warning.main', mb: 1 }} />
-                <Typography variant="h3" sx={{ fontWeight: 700, color: 'warning.main', fontSize: { xs: '1.5rem', md: '3rem' } }}>
+                <StatsIcon sx={{ color: '#f59e0b', mb: 1 }} />
+                <Typography variant="h3" sx={{ fontWeight: 700, color: '#1e293b', fontSize: { xs: '1.5rem', md: '3rem' } }}>
                   {dashboard.average_score?.toFixed(1) || 0}
                 </Typography>
-                <Typography variant="body2" color="text.secondary">
+                <Typography variant="body2" sx={{ color: '#64748b' }}>
                   Avg Score
                 </Typography>
               </MotionPaper>
@@ -362,15 +375,16 @@ const Admin = () => {
                 sx={{
                   p: 3,
                   borderRadius: 3,
-                  background: 'rgba(139, 92, 246, 0.15)',
-                  border: '1px solid rgba(139, 92, 246, 0.3)',
+                  background: '#ffffff',
+                  border: '2px solid #8b5cf6',
+                  boxShadow: '0 4px 12px rgba(0, 0, 0, 0.08)',
                 }}
               >
                 <TrophyIcon sx={{ color: '#8b5cf6', mb: 1 }} />
-                <Typography variant="h3" sx={{ fontWeight: 700, color: '#8b5cf6', fontSize: { xs: '1.5rem', md: '3rem' } }}>
+                <Typography variant="h3" sx={{ fontWeight: 700, color: '#1e293b', fontSize: { xs: '1.5rem', md: '3rem' } }}>
                   {dashboard.top_score || 0}
                 </Typography>
-                <Typography variant="body2" color="text.secondary">
+                <Typography variant="body2" sx={{ color: '#64748b' }}>
                   Top Score
                 </Typography>
               </MotionPaper>
@@ -385,13 +399,14 @@ const Admin = () => {
           transition={{ delay: 0.5 }}
           sx={{
             borderRadius: 3,
-            background: 'rgba(30, 41, 59, 0.9)',
-            border: '1px solid rgba(255, 255, 255, 0.1)',
+            background: '#ffffff',
+            border: '1px solid rgba(0, 0, 0, 0.1)',
+            boxShadow: '0 4px 20px rgba(0, 0, 0, 0.08)',
             overflow: 'hidden',
           }}
         >
-          <Box sx={{ p: 3, borderBottom: '1px solid rgba(255, 255, 255, 0.1)' }}>
-            <Typography variant="h6" sx={{ fontWeight: 600 }}>
+          <Box sx={{ p: 3, borderBottom: '1px solid rgba(0, 0, 0, 0.1)' }}>
+            <Typography variant="h6" sx={{ fontWeight: 600, color: '#1e293b' }}>
               Registered Teams
             </Typography>
           </Box>
@@ -399,26 +414,32 @@ const Admin = () => {
           <TableContainer>
             <Table sx={{ minWidth: 700 }}>
               <TableHead>
-                <TableRow>
-                  <TableCell>Rank</TableCell>
-                  <TableCell>Team Name</TableCell>
-                  <TableCell>Team Code</TableCell>
-                  <TableCell align="center">Members</TableCell>
-                  <TableCell align="center">Task 1</TableCell>
-                  <TableCell align="center">Task 2</TableCell>
-                  <TableCell align="center">Task 3</TableCell>
-                  <TableCell align="center">Total</TableCell>
-                  <TableCell align="center">Actions</TableCell>
+                <TableRow sx={{ bgcolor: '#f8fafc' }}>
+                  <TableCell sx={{ color: '#1e293b', fontWeight: 600, fontSize: '1.25rem' }}>Rank</TableCell>
+                  <TableCell sx={{ color: '#1e293b', fontWeight: 600, fontSize: '1.25rem' }}>Team Name</TableCell>
+                  <TableCell sx={{ color: '#1e293b', fontWeight: 600, fontSize: '1.25rem' }}>Team Code</TableCell>
+                  <TableCell align="center" sx={{ color: '#1e293b', fontWeight: 600, fontSize: '1.25rem' }}>Members</TableCell>
+                  <TableCell align="center" sx={{ color: '#1e293b', fontWeight: 600, fontSize: '1.25rem' }}>Submissions</TableCell>
+                  <TableCell align="center" sx={{ color: '#1e293b', fontWeight: 600, fontSize: '1.25rem' }}>Task 1</TableCell>
+                  <TableCell align="center" sx={{ color: '#1e293b', fontWeight: 600, fontSize: '1.25rem' }}>Task 2</TableCell>
+                  <TableCell align="center" sx={{ color: '#1e293b', fontWeight: 600, fontSize: '1.25rem' }}>Task 3</TableCell>
+                  <TableCell align="center" sx={{ color: '#1e293b', fontWeight: 600, fontSize: '1.25rem' }}>Total</TableCell>
+                  <TableCell align="center" sx={{ color: '#1e293b', fontWeight: 600, fontSize: '1.25rem' }}>Actions</TableCell>
                 </TableRow>
               </TableHead>
               <TableBody>
                 {teams
-                  .sort((a, b) => b.total_score - a.total_score)
+                  .sort((a, b) => {
+                    if (b.total_score !== a.total_score) {
+                      return b.total_score - a.total_score;
+                    }
+                    return (b.submission_count || 0) - (a.submission_count || 0);
+                  })
                   .map((team, index) => (
-                    <TableRow key={team.id} hover>
-                      <TableCell>
+                    <TableRow key={team.id} hover sx={{ '&:hover': { bgcolor: '#f8fafc' } }}>
+                      <TableCell sx={{ color: '#1e293b', fontSize: '1.25rem' }}>
                         {index + 1 <= 3 ? (
-                          <Typography variant="h6">
+                          <Typography sx={{ fontSize: '1.5rem' }}>
                             {index === 0 ? '🥇' : index === 1 ? '🥈' : '🥉'}
                           </Typography>
                         ) : (
@@ -426,41 +447,67 @@ const Admin = () => {
                         )}
                       </TableCell>
                       <TableCell>
-                        <Typography variant="body1" sx={{ fontWeight: 600 }}>
+                        <Typography sx={{ fontWeight: 600, color: '#1e293b', fontSize: '1.25rem' }}>
                           {team.team_name}
                         </Typography>
                       </TableCell>
                       <TableCell>
                         <Chip
                           label={team.team_code}
-                          size="small"
-                          sx={{ fontFamily: 'monospace' }}
+                          sx={{ fontFamily: 'monospace', bgcolor: '#f1f5f9', color: '#1e293b', fontSize: '1.1rem', height: 36 }}
                         />
                       </TableCell>
-                      <TableCell align="center">{team.participant_count}</TableCell>
+                      <TableCell align="center" sx={{ color: '#1e293b', fontSize: '1.25rem' }}>{team.participant_names?.length || 0}</TableCell>
+                      <TableCell align="center">
+                        <Chip
+                          label={team.submission_count || 0}
+                          sx={{ 
+                            bgcolor: team.submission_count > 0 ? '#dbeafe' : '#f1f5f9',
+                            color: team.submission_count > 0 ? '#1e40af' : '#64748b',
+                            fontWeight: 600,
+                            fontSize: '1.1rem',
+                            height: 36
+                          }}
+                        />
+                      </TableCell>
                       <TableCell align="center">
                         <Chip
                           label={`${team.task1_score}/10`}
-                          size="small"
-                          color={team.task1_score === 10 ? 'success' : 'default'}
+                          sx={{ 
+                            bgcolor: team.task1_score === 10 ? '#dcfce7' : '#f1f5f9',
+                            color: team.task1_score === 10 ? '#166534' : '#1e293b',
+                            fontWeight: 600,
+                            fontSize: '1.1rem',
+                            height: 36
+                          }}
                         />
                       </TableCell>
                       <TableCell align="center">
                         <Chip
                           label={`${team.task2_score}/10`}
-                          size="small"
-                          color={team.task2_score === 10 ? 'success' : 'default'}
+                          sx={{ 
+                            bgcolor: team.task2_score === 10 ? '#dcfce7' : '#f1f5f9',
+                            color: team.task2_score === 10 ? '#166534' : '#1e293b',
+                            fontWeight: 600,
+                            fontSize: '1.1rem',
+                            height: 36
+                          }}
                         />
                       </TableCell>
                       <TableCell align="center">
                         <Chip
                           label={`${team.task3_score}/10`}
-                          size="small"
-                          color={team.task3_score === 10 ? 'success' : 'default'}
+                          sx={{ 
+                            bgcolor: team.task3_score === 10 ? '#dcfce7' : '#f1f5f9',
+                            color: team.task3_score === 10 ? '#166534' : '#1e293b',
+                            fontWeight: 600,
+                            fontSize: '1.1rem',
+                            height: 36
+                          }}
                         />
                       </TableCell>
                       <TableCell align="center">
-                        <Typography variant="h6" sx={{ fontWeight: 700, color: 'primary.main' }}>
+                        <Typography sx={{ fontWeight: 700, color: '#6366f1', fontSize: '1.5rem' }}>
                           {team.total_score}
                         </Typography>
                       </TableCell>
@@ -469,6 +516,7 @@ const Admin = () => {
                           <IconButton
                             size="small"
                             onClick={() => handleViewTeam(team.id)}
+                            sx={{ color: '#6366f1' }}
                           >
                             <ViewIcon />
                           </IconButton>
@@ -477,7 +525,7 @@ const Admin = () => {
                           <IconButton
                             size="small"
                             onClick={() => handleResetTeam(team.id)}
-                            color="warning"
+                            sx={{ color: '#f59e0b' }}
                           >
                             <ResetIcon />
                           </IconButton>
@@ -498,8 +546,8 @@ const Admin = () => {
           fullWidth
           PaperProps={{
             sx: {
-              background: 'rgba(30, 41, 59, 0.95)',
-              backdropFilter: 'blur(10px)',
+              background: '#ffffff',
+              boxShadow: '0 8px 32px rgba(0, 0, 0, 0.12)',
             },
           }}
         >
@@ -507,55 +555,55 @@ const Admin = () => {
             <>
               <DialogTitle>
                 <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                  <Typography variant="h6">{selectedTeam.team_name}</Typography>
-                  <Chip label={selectedTeam.team_code} sx={{ fontFamily: 'monospace' }} />
+                  <Typography variant="h6" sx={{ color: '#1e293b' }}>{selectedTeam.team_name}</Typography>
+                  <Chip label={selectedTeam.team_code} sx={{ fontFamily: 'monospace', bgcolor: '#f1f5f9', color: '#1e293b' }} />
                 </Box>
               </DialogTitle>
               <DialogContent>
-                <Typography variant="subtitle2" color="text.secondary" sx={{ mb: 2 }}>
+                <Typography variant="subtitle2" sx={{ mb: 2, color: '#64748b' }}>
                   Participants
                 </Typography>
                 <Box sx={{ mb: 3 }}>
                   {selectedTeam.participants?.map((p, i) => (
-                    <Chip key={i} label={p.name} sx={{ mr: 1, mb: 1 }} />
+                    <Chip key={i} label={p.name} sx={{ mr: 1, mb: 1, bgcolor: '#e0e7ff', color: '#3730a3' }} />
                   ))}
                 </Box>
 
-                <Typography variant="subtitle2" color="text.secondary" sx={{ mb: 2 }}>
+                <Typography variant="subtitle2" sx={{ mb: 2, color: '#64748b' }}>
                   Progress
                 </Typography>
                 <Grid container spacing={2}>
                   <Grid item xs={4}>
-                    <Card sx={{ bgcolor: 'rgba(99, 102, 241, 0.15)' }}>
+                    <Card sx={{ bgcolor: '#ffffff', border: '2px solid #6366f1' }}>
                       <CardContent>
-                        <Typography variant="h4" sx={{ fontWeight: 700 }}>
+                        <Typography variant="h4" sx={{ fontWeight: 700, color: '#1e293b' }}>
                           {selectedTeam.task1_score}/10
                         </Typography>
-                        <Typography variant="body2" color="text.secondary">
+                        <Typography variant="body2" sx={{ color: '#64748b' }}>
                           RAG
                         </Typography>
                       </CardContent>
                     </Card>
                   </Grid>
                   <Grid item xs={4}>
-                    <Card sx={{ bgcolor: 'rgba(16, 185, 129, 0.15)' }}>
+                    <Card sx={{ bgcolor: '#ffffff', border: '2px solid #10b981' }}>
                       <CardContent>
-                        <Typography variant="h4" sx={{ fontWeight: 700 }}>
+                        <Typography variant="h4" sx={{ fontWeight: 700, color: '#1e293b' }}>
                           {selectedTeam.task2_score}/10
                         </Typography>
-                        <Typography variant="body2" color="text.secondary">
+                        <Typography variant="body2" sx={{ color: '#64748b' }}>
                           MCP
                         </Typography>
                       </CardContent>
                     </Card>
                   </Grid>
                   <Grid item xs={4}>
-                    <Card sx={{ bgcolor: 'rgba(245, 158, 11, 0.15)' }}>
+                    <Card sx={{ bgcolor: '#ffffff', border: '2px solid #f59e0b' }}>
                       <CardContent>
-                        <Typography variant="h4" sx={{ fontWeight: 700 }}>
+                        <Typography variant="h4" sx={{ fontWeight: 700, color: '#1e293b' }}>
                           {selectedTeam.task3_score}/10
                         </Typography>
-                        <Typography variant="body2" color="text.secondary">
+                        <Typography variant="body2" sx={{ color: '#64748b' }}>
                           Tokens
                         </Typography>
                       </CardContent>
@@ -571,7 +619,7 @@ const Admin = () => {
                 >
                   Delete Team
                 </Button>
-                <Button onClick={() => setTeamDialogOpen(false)}>Close</Button>
+                <Button onClick={() => setTeamDialogOpen(false)} sx={{ color: '#1e293b' }}>Close</Button>
               </DialogActions>
             </>
           )}
@@ -583,19 +631,20 @@ const Admin = () => {
           onClose={() => setDeleteDialogOpen(false)}
           PaperProps={{
             sx: {
-              background: 'rgba(30, 41, 59, 0.95)',
+              background: '#ffffff',
+              boxShadow: '0 8px 32px rgba(0, 0, 0, 0.12)',
             },
           }}
         >
-          <DialogTitle>Confirm Delete</DialogTitle>
+          <DialogTitle sx={{ color: '#1e293b' }}>Confirm Delete</DialogTitle>
           <DialogContent>
-            <Typography>
+            <Typography sx={{ color: '#1e293b' }}>
               Are you sure you want to delete team "{selectedTeam?.team_name}"? 
               This action cannot be undone.
             </Typography>
           </DialogContent>
           <DialogActions>
-            <Button onClick={() => setDeleteDialogOpen(false)}>Cancel</Button>
+            <Button onClick={() => setDeleteDialogOpen(false)} sx={{ color: '#1e293b' }}>Cancel</Button>
             <Button color="error" variant="contained" onClick={handleDeleteTeam}>
               Delete
             </Button>

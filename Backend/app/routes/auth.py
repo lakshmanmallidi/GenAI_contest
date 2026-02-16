@@ -38,7 +38,7 @@ async def get_current_team(
             detail="Invalid token type"
         )
     
-    team_id = UUID(payload.get("sub"))
+    team_id = payload.get("sub")  # Keep as string for SQLite
     team = await auth_service.get_team_by_id(db, team_id)
     
     if not team:

@@ -1,6 +1,7 @@
 """Token Hunt service for Task 3."""
+import json
+from pathlib import Path
 from typing import List, Optional
-from uuid import UUID
 
 from sqlalchemy import select, func
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -9,27 +10,33 @@ from app.models.team import Team
 from app.models.token_claim import TokenClaim
 from app.schemas.task import TokenClaimRequest, TokenClaimResponse
 
-# Hidden tokens that participants need to find in the ChromaDB
-# These are embedded in the documents they need to query
-VALID_TOKENS = {
-    "137D79717764ED32D5DA4B4B301F32F81B2BF40F": "Found in story documents",
-    "PAT_2234234JLKSDJKFJKEJKSJKFSDJF2234": "Found in technical documentation",
-    "PAT_2234234JLKSDJKFJWREWREWRDFSDFEF2": "Found in Swecha reports",
-    "1234324KJ23HJ423HJHFHSKJFHJKWRKJ2JK23K4HK23": "Found in community documentation",
-    "2324SDFW2233EWWFWF": "Found in issues documentation"
-}
+# Load token hunt info from JSON file
+TOKEN_HUNT_INFO_PATH = Path(__file__).parent.parent.parent / "data" / "token_hunt_info.json"
 
-POINTS_PER_TOKEN = 2
-MAX_TOKENS = 5
-MAX_TASK3_SCORE = 10  # 5 tokens × 2 points
+def load_token_hunt_info():
+    """Load token hunt configuration from JSON file."""
+    with open(TOKEN_HUNT_INFO_PATH, "r") as f:
+        return json.load(f)
+
+def get_valid_tokens():
+    """Get valid tokens from the configuration file."""
+    info = load_token_hunt_info()
+    return {k.upper(): v for k, v in info.get("valid_tokens", {}).items()}
+
+# Configuration from JSON
+_token_info = load_token_hunt_info()
+POINTS_PER_TOKEN = _token_info.get("points_per_token", 2)
+MAX_TOKENS = _token_info.get("total_tokens", 5)
+MAX_TASK3_SCORE = _token_info.get("max_points", 10)
 
 
 async def validate_token(token: str) -> bool:
     """Check if a token is valid."""
-    return token.upper() in VALID_TOKENS
+    valid_tokens = get_valid_tokens()
+    return token.upper() in valid_tokens
 
 
-async def get_team_claimed_tokens(db: AsyncSession, team_id: UUID) -> List[str]:
+async def get_team_claimed_tokens(db: AsyncSession, team_id: str) -> List[str]:
     """Get list of tokens already claimed by a team."""
     result = await db.execute(
         select(TokenClaim.token_value).where(TokenClaim.team_id == team_id)
@@ -127,7 +134,8 @@ async def claim_token(
     await db.commit()
     
     # Get hint for found token
-    hint = VALID_TOKENS.get(token_upper, "")
+    valid_tokens = get_valid_tokens()
+    hint = valid_tokens.get(token_upper, "")
     
     return TokenClaimResponse(
         valid=True,
@@ -138,7 +146,7 @@ async def claim_token(
     )
 
 
-async def get_token_hunt_status(db: AsyncSession, team_id: UUID) -> dict:
+async def get_token_hunt_status(db: AsyncSession, team_id: str) -> dict:
     """Get token hunt status for a team."""
     claimed_tokens = await get_team_claimed_tokens(db, team_id)
     

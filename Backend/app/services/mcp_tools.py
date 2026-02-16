@@ -52,7 +52,7 @@ CODE_BREAKER_PUZZLES = {
 
 async def mcp_register_team(
     db: AsyncSession,
-    team_id: UUID,
+    team_id: str,
     team_name: str
 ) -> Tuple[MCPRegisterTeamResponse, bool]:
     """
@@ -121,7 +121,7 @@ async def mcp_register_team(
 
 async def mcp_vote_food(
     db: AsyncSession,
-    team_id: UUID,
+    team_id: str,
     team_name: str,
     choice: int
 ) -> Tuple[MCPVoteFoodResponse, bool]:
@@ -242,7 +242,7 @@ async def mcp_vote_food(
 
 async def mcp_placeholder_tool(
     db: AsyncSession,
-    team_id: UUID,
+    team_id: str,
     team_name: str,
     puzzle_number: int,
     answer: str

@@ -70,7 +70,7 @@ Configure in VS Code `.vscode/mcp.json`:
 ## Tasks Overview
 
 ### Task 1: RAG Evaluation (10 points)
-- Answer 15 questions about RAG concepts
+- Answer 15 questions using an LLM with provided context from ChromaDB
 - Use provided ChromaDB knowledge base
 - Semantic similarity scoring with partial credit
 

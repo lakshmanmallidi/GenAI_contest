@@ -15,6 +15,7 @@ To connect from VS Code Copilot:
 import asyncio
 import json
 import sys
+from pathlib import Path
 from typing import Any
 from uuid import UUID
 
@@ -26,8 +27,20 @@ from mcp.types import (
 )
 import httpx
 
-# FastAPI backend URL
-BACKEND_URL = "http://localhost:5000/api"
+# Load config from config.json in the same directory
+CONFIG_PATH = Path(__file__).parent / "config.json"
+
+def load_config():
+    """Load configuration from config.json."""
+    if CONFIG_PATH.exists():
+        with open(CONFIG_PATH, "r") as f:
+            return json.load(f)
+    return {}
+
+_config = load_config()
+
+# FastAPI backend URL - from config.json
+BACKEND_URL = _config.get("backend_url", "http://localhost:5005/api")
 
 # Create MCP server
 server = Server("genai-workshop-mcp")

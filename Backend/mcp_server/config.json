@@ -1,0 +1,5 @@
+{
+  "backend_url": "http://localhost:5005/api",
+  "server_name": "genai-workshop-mcp",
+  "version": "1.0.0"
+}

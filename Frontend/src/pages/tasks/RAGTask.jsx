@@ -294,7 +294,7 @@ print(response.json())`;
                   </StepLabel>
                   <StepContent>
                     <Typography variant="body2" color="text.secondary" sx={{ mb: 2 }}>
-                      Download the ChromaDB database containing company policy documents. This database is pre-embedded using nomic-embed-text model via Ollama.
+                      Download the ChromaDB database containing short stories & swechaap.org documents. This database is pre-embedded using embeddinggemma model via Ollama.
                     </Typography>
                     <Button
                       variant="contained"
@@ -317,9 +317,8 @@ print(response.json())`;
                       <Typography variant="body2" component="div">
                         <ul style={{ margin: '8px 0', paddingLeft: 20 }}>
                           <li>Format: ChromaDB persistent storage</li>
-                          <li>Collection: company_policies</li>
-                          <li>Embedding Model: nomic-embed-text</li>
-                          <li>Documents: TechCorp company policies</li>
+                          <li>Embedding Model: embeddinggemma</li>
+                          <li>Documents: Short stories & swechaap.org</li>
                         </ul>
                       </Typography>
                     </Alert>
@@ -375,7 +374,7 @@ print(response.json())`;
                     <Typography variant="body2" color="text.secondary" component="div">
                       <ul style={{ margin: 0, paddingLeft: 20 }}>
                         <li>Connect to the downloaded ChromaDB database</li>
-                        <li>Use the same embedding model (nomic-embed-text via Ollama)</li>
+                        <li>Use the same embedding model (embeddinggemma via Ollama)</li>
                         <li>Query the knowledge base for each question</li>
                         <li>Generate answers using an LLM with retrieved context</li>
                         <li>Format into API submission structure</li>

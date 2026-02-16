@@ -1,7 +1,6 @@
 """Task-related schemas."""
 from pydantic import BaseModel, Field
 from typing import List, Optional, Dict, Any
-from uuid import UUID
 from datetime import datetime
 
 
@@ -15,9 +14,9 @@ class QuestionAnswer(BaseModel):
 
 class RAGSubmissionRequest(BaseModel):
     """Schema for RAG task submission."""
-    team_id: UUID
+    team_id: str
     team_name: str
-    answers: List[QuestionAnswer] = Field(..., min_length=1, max_length=15)
+    answers: List[QuestionAnswer] = Field(..., min_length=1, max_length=20)
 
 
 class QuestionScore(BaseModel):
@@ -33,7 +32,7 @@ class QuestionScore(BaseModel):
 class RAGSubmissionResponse(BaseModel):
     """Schema for RAG task submission response."""
     success: bool
-    team_id: UUID
+    team_id: str
     total_points: float
     max_points: int = 10
     breakdown: List[QuestionScore]
@@ -45,7 +44,7 @@ class RAGSubmissionResponse(BaseModel):
 
 class MCPToolRequest(BaseModel):
     """Base schema for MCP tool requests."""
-    team_id: UUID
+    team_id: str
     team_name: str
 
 
@@ -103,7 +102,7 @@ class MCPPlaceholderResponse(BaseModel):
 
 class TokenClaimRequest(BaseModel):
     """Schema for token claim request."""
-    team_id: UUID
+    team_id: str
     team_name: str
     token: str = Field(..., min_length=1, max_length=50)
 
@@ -138,7 +137,7 @@ class TaskStatusResponse(BaseModel):
 
 class AllTasksStatusResponse(BaseModel):
     """Schema for all tasks status."""
-    team_id: UUID
+    team_id: str
     team_name: str
     total_score: int
     max_total_score: int = 30
@@ -147,7 +146,7 @@ class AllTasksStatusResponse(BaseModel):
 
 class SubmissionHistoryItem(BaseModel):
     """Schema for submission history item."""
-    id: UUID
+    id: str
     task_number: int
     task_type: str
     score: int
@@ -160,6 +159,6 @@ class SubmissionHistoryItem(BaseModel):
 
 class SubmissionHistoryResponse(BaseModel):
     """Schema for submission history."""
-    team_id: UUID
+    team_id: str
     submissions: List[SubmissionHistoryItem]
     total_count: int

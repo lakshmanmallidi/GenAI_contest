@@ -5,6 +5,13 @@
   "max_points": 10,
   "total_tokens": 5,
   "points_per_token": 2,
+  "valid_tokens": {
+    "137D79717764ED32D5DA4B4B301F32F81B2BF40F": "Found in story documents",
+    "PAT_2234234JLKSDJKFJKEJKSJKFSDJF2234": "Found in technical documentation",
+    "PAT_2234234JLKSDJKFJWREWREWRDFSDFEF2": "Found in Swecha reports",
+    "1234324KJ23HJ423HJHFHSKJFHJKWRKJ2JK23K4HK23": "Found in community documentation",
+    "2324SDFW2233EWWFWF": "Found in issues documentation"
+  },
   "instructions": [
     "Tokens are hidden within the ChromaDB knowledge base documents.",
     "Use semantic queries to explore the documents.",

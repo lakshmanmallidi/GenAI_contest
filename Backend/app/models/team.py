@@ -2,7 +2,6 @@
 import uuid
 from datetime import datetime
 from sqlalchemy import Column, String, DateTime, Integer, Boolean
-from sqlalchemy.dialects.postgresql import UUID
 from sqlalchemy.orm import relationship
 from app.database import Base
 
@@ -12,7 +11,7 @@ class Team(Base):
     
     __tablename__ = "teams"
     
-    id = Column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
+    id = Column(String(36), primary_key=True, default=lambda: str(uuid.uuid4()))
     team_name = Column(String(100), nullable=False, index=True)
     team_code = Column(String(10), unique=True, nullable=False, index=True)
     

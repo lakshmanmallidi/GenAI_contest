@@ -2,7 +2,6 @@
 import uuid
 from datetime import datetime
 from sqlalchemy import Column, String, DateTime, Integer, ForeignKey, JSON, Float
-from sqlalchemy.dialects.postgresql import UUID
 from sqlalchemy.orm import relationship
 from app.database import Base
 
@@ -12,8 +11,8 @@ class TaskSubmission(Base):
     
     __tablename__ = "task_submissions"
     
-    id = Column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
-    team_id = Column(UUID(as_uuid=True), ForeignKey("teams.id", ondelete="CASCADE"), nullable=False)
+    id = Column(String(36), primary_key=True, default=lambda: str(uuid.uuid4()))
+    team_id = Column(String(36), ForeignKey("teams.id", ondelete="CASCADE"), nullable=False)
     
     task_number = Column(Integer, nullable=False)  # 1, 2, or 3
     task_type = Column(String(50), nullable=False)  # 'rag', 'mcp_tool1', 'mcp_tool2', 'mcp_tool3', 'token'
